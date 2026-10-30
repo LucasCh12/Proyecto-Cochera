@@ -1,0 +1,51 @@
+
+Este archivo contendra la logica de negocio de la aplicacion:
+
+Flujo de la app y entidades:
+
+Usuarios: pueden ser:
+    Admin: Tienen autorizacion de levantar el engine y crear y eliminar clases claves como el Parkin y los Pisos que tiene.
+    Comun: Tiene a mano metodos crud y de consulta de autos en x slots y demases.
+
+Relaciones entre clases importantes:
+    *El parkin tiene en su construccion (por admin) una cantidad de pisos dados.
+    *Un piso en su construccion (por el admin) tiene un numero de slots dado en su creacion, osea un piso tiene al menos un slot.
+    *Un slot tiene la capacidad de albergar un solo vehiculo en un lapso de tiempo determinado, pero muchos autos distintos pueden estar en un slot en tiempos diferentes.
+    *El ticket de servicio, osea el dejar un vehiculo, incluye cuando entro, cuando salio, el monto, y a su vez si se le cobro un extra por sobrepasar las horas elegidas.
+    *Los slots tienen muchos tickets generados de diferentes autos.
+
+Logica aparte:
+    *La tarifa varia del tipo de vehiculo entre 3: moto, auto, camioneta. tiene sus precios y porcentajes diferentes de cobro extra:
+        *Moto: 1000 pesos por hora, y un cobro extra del 5% por minuto del total. (osea 1000 + (1000 * 0.05 * minuto extra))
+        *Auto: 2000 pesos por hora, y un cobro extra del 7% por minuto del total. (osea 1000 + (1000 * 0.07 * minuto extra))
+        *Camioneta: 3000 pesos por hora, y un cobro extra del 9% por minuto del total. (osea 1000 + (1000 * 0.09 * minuto extra))
+    *Cuando se llenen todos los slots de un piso mostrar la opcion de poder albergar en el siguiente, no dejando entrar al que esta lleno.
+    *Generar tickets cuando se retiro un auto de un slot, y guardarlo en el array que lleva todos los tickets de dicho place.
+
+Engine y funcionamiento:
+
+Voy a aplicar el patron MVC para esta app de terminal, distingo en ellos:
+    -Model (actuaria de engine): Contendria datos importantes como:
+        +array de pisos (donde sabemos que los pisos tienen sus slots).
+        +Variable User, donde al principo cuando arranca todo el admin setea la contraseña, y procede a crear todas las otras variables del 
+        engine, y pasa a ser de tipo Comun donde se permite seguir el transcurso de la ejecucion del programa listando todos los metodos publicos
+        cruds y de consulta de la app, y a su vez listando la opcion de poder ser admin ingresando la contraseña seteada.
+    -Controller : Traduciria las peticiones del view en los metodos listados por el user comun.
+    -View: s la interfaz de terminal. Se encarga de imprimir los menús y capturar la entrada del usuario 
+    mediante Scanner, para luego enviar esas peticiones al Controller." (Sin observadores).
+
+Funcionamiento:
+    *arrancar pidiendo ingresar una conraseña de admin para comenzar la creacion del sistema seleccionando pisos, y slots por piso.
+    (los slots son identificados con nro de piso y nro slot, ej : piso 3, slot 4).
+    *metodo para ingresar y navegar por los diferentes pisos, arrancando y mostrando en pantalla los slots de dicho piso, 
+    imprimiendo como una matriz, mostar el tipo de auto en dicho slot, el tiempo restante que le queda, o el tiempo extra negativo.
+        Listando los metods al seleccionar un slot:
+            *ingresar auto a un slot.
+            *mostrar datos de dicho slot.
+            *eliminar auto de dicho slot, generando ticket y mandandolo a el ticket record correspondiente de cada slot.
+            *consultar datos del vehiculo en dicho slot.
+    *mostrar ingresar como administrador para acceder a metodos como lo son: agregar un piso, cambiar slots de x piso,
+    modificar las tarifas de los vehiculos y/o su cargo extra.
+    
+
+

@@ -19,9 +19,17 @@ public class ParkingEngine implements ParkingEngineInterface {
         this.floors = new ArrayList<>();
     }
 
+    public void getAdmin(String passw){
+        if(passw.equals(adminPassw) && !checkAdmin()){
+            userT = UserType.ADMIN;
+        }
+    }
+
     public void createFloor(int slotCant){
-        floors.add(new Floor(numberOfFloors++,slotCant));
-        if(currentFloor == 0) currentFloor = 1;
+        if(checkAdmin()){
+            floors.add(new Floor(numberOfFloors++,slotCant));
+            if(currentFloor == 0) currentFloor = 1;
+        }
     }
 
     @Override
@@ -43,15 +51,15 @@ public class ParkingEngine implements ParkingEngineInterface {
     }
 
     @Override
-    public void setVehiculeInSlot(int floor, int slotNumber, Vehicule vehicule) {
+    public void setVehicleInSlot(int floor, int slotNumber, Vehicle vehicle) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVehiculeInSlot'");
+        throw new UnsupportedOperationException("Unimplemented method 'setVehicleInSlot'");
     }
 
     @Override
-    public Vehicule getVehiculeInSlot(int floor, int slotNumber) {
+    public Vehicle getVehicleInSlot(int floor, int slotNumber) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVehiculeInSlot'");
+        throw new UnsupportedOperationException("Unimplemented method 'getVehicleInSlot'");
     }
 
     @Override
@@ -61,9 +69,9 @@ public class ParkingEngine implements ParkingEngineInterface {
     }
 
     @Override
-    public void removeVehiculeInSlot(int floorN, int slotNumber) {
+    public void removeVehicleInSlot(int floorN, int slotNumber) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeVehiculeInSlot'");
+        throw new UnsupportedOperationException("Unimplemented method 'removeVehicleInSlot'");
     }
 
     @Override
@@ -72,10 +80,23 @@ public class ParkingEngine implements ParkingEngineInterface {
         throw new UnsupportedOperationException("Unimplemented method 'showFirstAvalibleSlot'");
     }
 
+    private boolean isFloorNumberOK(int floorNumber){
+        if(floorNumber < numberOfFloors && floorNumber > 1) return true;
+        return false;
+    }
+
+    private boolean checkAdmin(){
+        if(userT.equals(UserType.ADMIN)) return true;
+        return false;
+    }
+
     @Override
     public void changeFloor(int floorNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'changeFloor'");
+        if(checkAdmin()){
+            if (floorNumber != this.numberOfFloors && isFloorNumberOK(floorNumber)){
+                this.currentFloor = floorNumber;
+            }  
+        }
     }
     
 }

@@ -1,28 +1,48 @@
 package com.lucas.cochera.Model;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Slot {
 
     private int slotNumber;
     private boolean isOcuppied;
-    private Vehicule vehiculeInSlot;
+    private Vehicle vehicleInSlot;
     private ArrayList<Ticket> slotRecord;
+    private LocalDateTime checkIn;
+    private LocalDateTime checkOut;
 
     public Slot(int slotNumber) {
         this.slotNumber = slotNumber;
         this.isOcuppied = false;
-        this.vehiculeInSlot = null;
+        this.vehicleInSlot = null;
         this.slotRecord = new ArrayList<>();
     }
 
-    public void setVehicule(Vehicule vehicule) {
-        this.vehiculeInSlot = vehicule;
-        isOcuppied = true;
+    public void setVehicule(Vehicle vehicule, int cantOfHours) {
+        if(isOcuppied == false){
+            this.vehicleInSlot = vehicule;
+            this.checkOut = LocalDateTime.now().plusHours(cantOfHours);
+            this.checkIn = LocalDateTime.now();    
+            isOcuppied = true;
+        }
     }
 
-    public void removeVehiculeInSlot() {
-        vehiculeInSlot = null;
-        isOcuppied = false;
+    public boolean hasExtraCharge(){
+        LocalDateTime actual = LocalDateTime.now();
+        if(actual.isEqual(checkOut) || actual.isBefore(checkOut)) return false;
+        return true;
     }
+
+    public void removeVehicleInSlot() {
+        if(isOcuppied == true){
+            Ticket ticket = new Ticket(vehicleInSlot, checkIn, checkOut);
+            slotRecord.add(ticket);
+            isOcuppied = false;
+            vehicleInSlot = null;
+            checkIn = null;
+            checkOut = null;
+        }
+    }
+
 }

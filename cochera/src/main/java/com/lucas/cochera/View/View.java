@@ -21,7 +21,7 @@ public class View {
     }
 
     public int setSlotsForFloor(int floorNumber){
-        System.out.println("Ingrese la cantidad de lugares para el piso" + floorNumber + ": ");
+        System.out.println("Ingrese la cantidad de lugares para el piso" + floorNumber+1 + ": ");
         int cantSlots = scanner.nextInt();
         scanner.nextLine(); 
         return cantSlots;

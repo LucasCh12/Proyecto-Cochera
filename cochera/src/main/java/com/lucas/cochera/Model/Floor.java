@@ -11,6 +11,7 @@ public class Floor {
     public Floor(int floorNumber, int slotCant){
         this.floorNumber = floorNumber;
         this.slotCant = slotCant;
+        slots = new ArrayList<>();
         setSlots();
         this.isFull = false;
     }
@@ -20,4 +21,55 @@ public class Floor {
             slots.add(new Slot(i));
         }
     }
+
+    public boolean isFull(){
+        for(Slot s : slots){
+            if(s.getOcuppied() == false){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void setVehiculeInSlot(int slotNumber, Vehicle vehicule, int cantOfHours){
+        if(getSlotOcuppied(slotNumber)){
+            Slot slotCurrent = slots.get(slotNumber);
+            slotCurrent.setVehicule(vehicule, cantOfHours);
+            slots.add(slotCurrent);
+        }
+    }
+
+    public boolean getSlotOcuppied(int slotNumber){
+        return slotNumber >= 1 && slotNumber < slotCant;
+    }
+
+    public void removeVehiculeInSlot(int slotNumber){
+        if(getSlotOcuppied(slotNumber)){
+            Slot slotCurrent = slots.get(slotNumber);
+            slotCurrent.removeVehicleInSlot();
+            slots.add(slotCurrent);
+        }
+    }
+
+    public ArrayList<Slot> getAvalibleSlots(){
+        ArrayList<Slot> avalibleSlots = new ArrayList<>();
+        for(Slot s : slots){
+            if(s.getOcuppied() == false){
+                avalibleSlots.add(s);
+            }
+        }
+        return avalibleSlots;
+    }
+
+    public ArrayList<Slot> getOcuppiedSlots(){
+        ArrayList<Slot> ocuppiedSlots = new ArrayList<>();
+        for(Slot s : slots){
+            if(s.getOcuppied() == true){
+                ocuppiedSlots.add(s);
+            }
+        }
+        return ocuppiedSlots;
+
+    }
+
 }

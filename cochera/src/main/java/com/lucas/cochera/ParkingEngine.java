@@ -1,21 +1,27 @@
-package com.lucas.cochera.Model;
+package com.lucas.cochera;
 
 import java.util.ArrayList;
 import java.util.Date;
 
-public class ParkingEngine implements ParkingEngineInterface {
+import com.lucas.cochera.Model.Floor;
+import com.lucas.cochera.Model.Slot;
+import com.lucas.cochera.Model.UserType;
+import com.lucas.cochera.Model.Vehicle;
+
+public class ParkingEngine {
 
     private ArrayList<Floor> floors;
     private int numberOfFloors;
     private UserType userT;
-    private int currentFloor;
+    private Floor currentFloor;
+    private int currentFloorNumber;
     private String adminPassw;
 
     public ParkingEngine(String adminPassw, int numberOfFloors){
         this.adminPassw = adminPassw;
         this.numberOfFloors = numberOfFloors;
         userT = UserType.ADMIN;
-        currentFloor = 0;
+        currentFloorNumber = 0;
         this.floors = new ArrayList<>();
     }
 
@@ -27,57 +33,13 @@ public class ParkingEngine implements ParkingEngineInterface {
 
     public void createFloor(int slotCant){
         if(checkAdmin()){
-            floors.add(new Floor(numberOfFloors++,slotCant));
-            if(currentFloor == 0) currentFloor = 1;
+            Floor floorAux = new Floor(numberOfFloors++, slotCant);
+            floors.add(floorAux);
+            if(currentFloorNumber == 0){
+                currentFloorNumber = 1;
+                currentFloor = floors.get(0);
+            }
         }
-    }
-
-    @Override
-    public void listAvalibleSlots() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listAvalibleSlots'");
-    }
-
-    @Override
-    public void listOcuppiedSlots() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listOcuppiedSlots'");
-    }
-
-    @Override
-    public Date getTimeLeftSlot(int floor, int slotNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getTimeLeftSlot'");
-    }
-
-    @Override
-    public void setVehicleInSlot(int floor, int slotNumber, Vehicle vehicle) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVehicleInSlot'");
-    }
-
-    @Override
-    public Vehicle getVehicleInSlot(int floor, int slotNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVehicleInSlot'");
-    }
-
-    @Override
-    public void addNewFloor(int slotNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addNewFloor'");
-    }
-
-    @Override
-    public void removeVehicleInSlot(int floorN, int slotNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeVehicleInSlot'");
-    }
-
-    @Override
-    public void showFirstAvalibleSlot() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'showFirstAvalibleSlot'");
     }
 
     private boolean isFloorNumberOK(int floorNumber){
@@ -90,13 +52,67 @@ public class ParkingEngine implements ParkingEngineInterface {
         return false;
     }
 
-    @Override
+    
     public void changeFloor(int floorNumber) {
         if(checkAdmin()){
             if (floorNumber != this.numberOfFloors && isFloorNumberOK(floorNumber)){
-                this.currentFloor = floorNumber;
+                this.currentFloor = floors.get(floorNumber);
+                this.currentFloorNumber = floorNumber;
             }  
         }
     }
+
+    public void changeToAdmin(String passW){
+        if(passW.equals(adminPassw) && userT.equals(UserType.NORMAL)){
+            userT = UserType.ADMIN;
+        }
+    }
+    
+    public ArrayList<Slot> listAvalibleSlotsInCurrentFloor() {
+        return currentFloor.getAvalibleSlots();
+    }
+
+    
+    public void listOcuppiedSlotsInCurrentFloor() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listOcuppiedSlots'");
+    }
+
+    
+    public Date getTimeLeftSlot(int slotNumber) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getTimeLeftSlot'");
+    }
+
+    
+    public void setVehicleInSlot(int slotNumber, Vehicle vehicle) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setVehicleInSlot'");
+    }
+
+    
+    public Vehicle getVehicleInSlot(int slotNumber) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getVehicleInSlot'");
+    }
+
+    
+    public void addNewFloor(int slotNumber) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addNewFloor'");
+    }
+
+    
+    public void removeVehicleInSlot(int slotNumber) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'removeVehicleInSlot'");
+    }
+
+    
+    public void showFirstAvalibleSlot() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'showFirstAvalibleSlot'");
+    }
+
     
 }

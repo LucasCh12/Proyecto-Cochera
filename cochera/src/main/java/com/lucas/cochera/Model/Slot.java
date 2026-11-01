@@ -45,4 +45,8 @@ public class Slot {
         }
     }
 
+    public boolean getOcuppied(){
+        return this.isOcuppied;
+    }
+
 }

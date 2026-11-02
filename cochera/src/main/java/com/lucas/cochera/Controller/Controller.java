@@ -1,6 +1,7 @@
 package com.lucas.cochera.Controller;
 
 import com.lucas.cochera.ParkingEngine;
+import com.lucas.cochera.Model.Vehicle;
 import com.lucas.cochera.View.View;
 
 public class Controller {
@@ -27,7 +28,29 @@ public class Controller {
         view.cleanConsole();
         engine.setNormalUser();
         int commandNumber = view.printMainMenu(engine.getUserType(), engine.getCurrentFloorNumber(), engine.getSlotsInCurrentFloor());
+        executeCommand(commandNumber);
     }
+
+    public void executeCommand(int commandNumber){
+        switch (commandNumber) {
+            case 1:
+                Vehicle vehicle = view.printCommandOne();
+                int slotNumber = view.getSlotNumber();
+                engine.setVehicleInSlot(slotNumber, vehicle);
+                break;
+            case 2:
+                
+                break;
+            case 3:
+              
+                break;
+            default:
+               
+                break;
+        }
+    }
+
+
 
 
 }

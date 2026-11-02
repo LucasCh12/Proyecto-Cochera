@@ -1,6 +1,9 @@
 package com.lucas.cochera.View;
 import java.util.Scanner;
 
+import com.lucas.cochera.Model.Vehicle;
+import com.lucas.cochera.Model.VehicleType;
+
 public class View {
     private Scanner scanner;
 
@@ -56,6 +59,39 @@ public class View {
         scanner.nextLine(); 
         return commandNumber;
     }
+
+    public Vehicle printCommandOne(){
+        System.out.print("Ingrese tipo de Vehiculo: ");
+
+        String vehicleType = scanner.nextLine();
+        VehicleType vehicleT;
+        switch (vehicleType) {
+            case "Moto":
+                vehicleT = VehicleType.BIKE;
+                break;
+            case "Auto":
+                vehicleT = VehicleType.CAR;
+                break;
+            case "Camioneta":
+                vehicleT = VehicleType.TRUCK;
+                break;
+            default:
+                vehicleT = null;
+                break;
+        }
+
+        System.out.print("Ingrese matricula del Vehiculo: ");
+        String vehiclePlate = scanner.nextLine();
+        Vehicle vehicleToAdd = new Vehicle(vehiclePlate, vehicleT);
+        return vehicleToAdd;
+    }
+
+    public int getSlotNumber(){
+        System.out.print("Ingrese numero de slot: ");
+        int slotNumber = scanner.nextInt();
+        scanner.nextLine(); 
+        return slotNumber;
+    }   
 
     
 }

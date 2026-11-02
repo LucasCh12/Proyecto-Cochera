@@ -106,8 +106,6 @@ public class ParkingEngine {
 
     
     public void setVehicleInSlot(int slotNumber, Vehicle vehicle) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setVehicleInSlot'");
     }
 
     

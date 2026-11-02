@@ -49,4 +49,15 @@ public class Slot {
         return this.isOcuppied;
     }
 
+    public String getStatus(){
+        if(isOcuppied == false){
+          return "Disponible";  
+        } 
+        return "Ocupado";
+    }
+
+    public String getVehiclePlate(){
+        return vehicleInSlot.getVehiclePlate();
+    }
+
 }

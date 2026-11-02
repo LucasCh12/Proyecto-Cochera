@@ -8,23 +8,53 @@ public class View {
         this.scanner = new Scanner(System.in);
     }
     public String printWelcomeAndSetPassw(){
-        System.out.println("Bienvenido a la aplicacion de cochera!!!, ingrese una contraseña para usar como administrador: ");
+        System.out.print("Bienvenido a la aplicacion de cochera!!!, ingrese una contraseña para usar como administrador: ");
         String adminPassw = scanner.nextLine();
         return adminPassw;
     }
 
     public int printSetFloors(){
-        System.out.println("Ingrese la cantidad de pisos de la cochera: ");
+        System.out.print("Ingrese la cantidad de pisos de la cochera: ");
         int cantFloors = scanner.nextInt();
         scanner.nextLine(); 
         return cantFloors;
     }
 
     public int setSlotsForFloor(int floorNumber){
-        System.out.println("Ingrese la cantidad de lugares para el piso" + floorNumber+1 + ": ");
+        floorNumber++;
+        System.out.print("Ingrese la cantidad de lugares para el piso " + floorNumber + ": ");
         int cantSlots = scanner.nextInt();
         scanner.nextLine(); 
         return cantSlots;
+    }
+
+    public void cleanConsole() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
+    }
+
+    public int printMainMenu(String userType, int currentFloor, String slotsInFloor){
+        System.out.println("=============================");
+        System.out.println("Tipo de Usuario: " + userType);
+        System.out.println("=============================");
+        System.out.println("Piso actual: " + currentFloor);
+        System.out.println("=============================");
+        System.out.println(slotsInFloor);
+        System.out.println("=============================");
+        System.out.println("Comandos: \n");
+        System.out.println("1: Ingresar un auto");
+        System.out.println("2: Eliminar un auto");
+        System.out.println("3: Obtener datos de un auto del piso");
+        System.out.println("4: Listar solamente los slots ocupados del piso");
+        System.out.println("5: Listar solamente los slots disponibles del piso");
+        System.out.println("6: Cambiar piso");
+        System.out.println("7: Cambiar tipo de Usuario");
+        System.out.println("=============================");
+        System.out.print("Ingrese el numero de comando para utilizar: ");
+        int commandNumber = scanner.nextInt();
+        scanner.nextLine(); 
+        return commandNumber;
     }
 
     

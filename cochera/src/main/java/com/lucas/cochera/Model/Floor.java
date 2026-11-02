@@ -72,4 +72,21 @@ public class Floor {
 
     }
 
+    @Override
+    public String toString(){
+        String out = "";
+        for(int i = 0; i< slotCant; i++){
+            int currentSlotNumber = i+1;
+            String slotStatus = slots.get(i).getStatus();
+            if(slotStatus.equals("Ocupado")){
+                String vehiclePlate = slots.get(i).getVehiclePlate();
+                out += "| " + "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " |" + slotStatus + " |" + vehiclePlate;
+            }
+            out += "| "+  "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " | " + slotStatus + " |";
+            if(i < slotCant -1) out += "\n";
+        }
+        return out;
+
+    }
+
 }

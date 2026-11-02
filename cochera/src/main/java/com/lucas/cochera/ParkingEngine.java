@@ -17,12 +17,23 @@ public class ParkingEngine {
     private int currentFloorNumber;
     private String adminPassw;
 
-    public ParkingEngine(String adminPassw, int numberOfFloors){
-        this.adminPassw = adminPassw;
-        this.numberOfFloors = numberOfFloors;
-        userT = UserType.ADMIN;
+    public ParkingEngine(){
+        numberOfFloors = 0;
         currentFloorNumber = 0;
         this.floors = new ArrayList<>();
+    }
+
+    public String getUserType(){
+        return userT.toString();
+    }
+
+    public int getCurrentFloorNumber(){
+        return currentFloorNumber;
+    }
+
+    public void setAdminPassword(String adminPassw){
+        this.adminPassw = adminPassw;
+        userT = UserType.ADMIN;
     }
 
     public void getAdmin(String passw){
@@ -31,10 +42,15 @@ public class ParkingEngine {
         }
     }
 
+    public void setNormalUser(){
+        userT = UserType.NORMAL;
+    }
+
     public void createFloor(int slotCant){
         if(checkAdmin()){
-            Floor floorAux = new Floor(numberOfFloors++, slotCant);
+            Floor floorAux = new Floor(numberOfFloors, slotCant); 
             floors.add(floorAux);
+            numberOfFloors++; 
             if(currentFloorNumber == 0){
                 currentFloorNumber = 1;
                 currentFloor = floors.get(0);
@@ -66,6 +82,10 @@ public class ParkingEngine {
         if(passW.equals(adminPassw) && userT.equals(UserType.NORMAL)){
             userT = UserType.ADMIN;
         }
+    }
+
+    public String getSlotsInCurrentFloor(){
+        return currentFloor.toString();
     }
     
     public ArrayList<Slot> listAvalibleSlotsInCurrentFloor() {

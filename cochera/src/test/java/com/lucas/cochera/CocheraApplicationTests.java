@@ -3,12 +3,132 @@ package com.lucas.cochera;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
+
+import org.easymock.EasyMock;
+
+
+import com.lucas.cochera.Controller.Controller;
+import com.lucas.cochera.Model.Vehicle;
+import com.lucas.cochera.Model.VehicleType;
+import com.lucas.cochera.View.View;
+
 @SpringBootTest
 class CocheraApplicationTests {
 
-    @Test 
-    public void ticketCreateTest(){
+    /**
+     * Los test de controller en este caso, hay que analizar bien la logica del mismo.
+     * Ya que el controller siempre vuelve a llamar al printMainMenu() generando un bucle infinito imposible
+     * de replicar en los test con mock, por eso para probar un metodo bien habria que determinar y hacer que corte
+     * asi no entra en esas llamadas recursivas.
+     */
+
+    @Test
+    public void testCreateTwoFloorsTwoSlots() {
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        // --- startApp() ---
+        EasyMock.expect(view.printWelcomeAndSetPassw()).andReturn("lucas");
+        EasyMock.expect(view.printSetFloors()).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(0)).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(1)).andReturn(2);
+
+        // --- printMainMenu() ---
+        view.cleanConsole();
+        EasyMock.expectLastCall();
+
+        String expectedSlotsBlock =
+            "| Piso 1 | Slot 1 | Disponible |\n" +
+            "| Piso 1 | Slot 2 | Disponible |";
+
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock)).andReturn(99);
+
+        // Segunda vuelta: cortamos la recursión con excepción
+        view.cleanConsole();
+        EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock))
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        controll.startApp();
+
+        try {
+            controll.printMainMenu();
+            fail("Debió lanzar excepción para cortar la recursión");
+        } catch (RuntimeException e) {
+            //nada
+        }
+
+        EasyMock.verify(view);
+
+        assertEquals(1, engine.getCurrentFloorNumber());
+        String slots = engine.getSlotsInCurrentFloor();
+        assertTrue(slots.contains("| Piso 1 | Slot 1 | Disponible |"));
+        assertTrue(slots.contains("| Piso 1 | Slot 2 | Disponible |"));
+    }
+
+    @Test
+    public void testCreateTwoFloorsTwoSlotsAndAdd() {
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        // --- startApp() ---
+        EasyMock.expect(view.printWelcomeAndSetPassw()).andReturn("lucas");
+        EasyMock.expect(view.printSetFloors()).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(0)).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(1)).andReturn(2);
+
+        // --- printMainMenu() ---
+        view.cleanConsole();
+        EasyMock.expectLastCall();
         
+        String expectedSlotsBlock1 =
+            "| Piso 1 | Slot 1 | Disponible |\n" +
+            "| Piso 1 | Slot 2 | Disponible |";
+
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(1);
+
+        Vehicle vehicle = new Vehicle("aaa 111", VehicleType.BIKE);
+
+        EasyMock.expect(view.printCommandOne()).andReturn(vehicle);
+        EasyMock.expect(view.getSlotNumber()).andReturn(2);
+        EasyMock.expect(view.getCantOfHours()).andReturn(3);
+
+        String expectedSlotsBlock2 =
+            "| Piso 1 | Slot 1 | Disponible |\n" +
+            "| Piso 1 | Slot 2 |Ocupado |aaa 111 |";
+        // Segunda vuelta: cortamos la recursión con excepción
+        view.cleanConsole();
+        EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(99);
+        
+        view.cleanConsole();
+        EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2))
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        controll.startApp();
+        try {
+            controll.printMainMenu();
+            fail("Debió lanzar excepción para cortar la recursión");
+        } catch (RuntimeException e) {
+            //nada
+        }
+
+        EasyMock.verify(view);
+
+        assertEquals(1, engine.getCurrentFloorNumber());
+        String slots = engine.getSlotsInCurrentFloor();
+        assertTrue(slots.contains("| Piso 1 | Slot 1 | Disponible |"));
+        assertTrue(slots.contains("| Piso 1 | Slot 2 |Ocupado |aaa 111 |"));
     }
 
 }

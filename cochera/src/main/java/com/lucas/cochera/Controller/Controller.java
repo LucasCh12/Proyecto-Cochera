@@ -13,7 +13,11 @@ public class Controller {
         this.engine = engine;
     }
 
-    public ParkingEngine startApp(){
+    public ParkingEngine getEngine(){
+        return engine;
+    }
+
+    public void startApp(){
         String adminPass = view.printWelcomeAndSetPassw();
 		int numberOfFloors = view.printSetFloors();
         engine.setAdminPassword(adminPass);
@@ -21,7 +25,6 @@ public class Controller {
 			int slotCant = view.setSlotsForFloor(i);
 			engine.createFloor(slotCant);
 		}
-        return engine;
     }
 
     public void printMainMenu(){

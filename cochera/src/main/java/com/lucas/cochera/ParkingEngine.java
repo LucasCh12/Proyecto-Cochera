@@ -23,6 +23,22 @@ public class ParkingEngine {
         this.floors = new ArrayList<>();
     }
 
+    public void setNumberOfFloors(int numberOfFloors){
+        this.numberOfFloors = numberOfFloors;
+    }
+
+    public void setCurrentFloorNumber(int currentFloorNumber){
+        this.currentFloorNumber = currentFloorNumber;
+    }
+
+    public void setCurrentFloor(Floor currentFloor){
+        this.currentFloor = currentFloor;
+    }
+
+    public void setFloors(ArrayList<Floor> floors){
+        this.floors = floors;
+    }
+
     public String getUserType(){
         return userT.toString();
     }

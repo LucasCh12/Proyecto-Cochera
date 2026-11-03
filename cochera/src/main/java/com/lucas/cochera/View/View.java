@@ -48,7 +48,7 @@ public class View {
         System.out.println("Comandos: \n");
         System.out.println("1: Ingresar un auto");
         System.out.println("2: Eliminar un auto");
-        System.out.println("3: Obtener datos de un auto del piso");
+        System.out.println("3: Obtener datos de un vehiculo del piso");
         System.out.println("4: Listar solamente los slots ocupados del piso");
         System.out.println("5: Listar solamente los slots disponibles del piso");
         System.out.println("6: Cambiar piso");
@@ -62,9 +62,9 @@ public class View {
 
     public Vehicle printCommandOne(){
         System.out.print("Ingrese tipo de Vehiculo: ");
-
         String vehicleType = scanner.nextLine();
         VehicleType vehicleT;
+
         switch (vehicleType) {
             case "Moto":
                 vehicleT = VehicleType.BIKE;
@@ -86,12 +86,23 @@ public class View {
         return vehicleToAdd;
     }
 
+    public int getCantOfHours(){
+        System.out.print("Ingrese la cantidad de horas que se quedara el vehiculo: ");
+        int cantOfHours = scanner.nextInt();
+        scanner.nextLine(); 
+        return cantOfHours;
+    }
+
     public int getSlotNumber(){
         System.out.print("Ingrese numero de slot: ");
         int slotNumber = scanner.nextInt();
         scanner.nextLine(); 
         return slotNumber;
     }   
+
+    public void printVehicleInSlotData(String data){
+        System.out.println(data);
+    }
 
     
 }

@@ -17,7 +17,7 @@ public class Floor {
     }
 
     public void setSlots(){
-        for(int i = 1; i <= slotCant; i++){
+        for(int i = 0; i < slotCant; i++){
             slots.add(new Slot(i));
         }
     }
@@ -32,22 +32,24 @@ public class Floor {
     }
 
     public void setVehiculeInSlot(int slotNumber, Vehicle vehicule, int cantOfHours){
-        if(getSlotOcuppied(slotNumber)){
-            Slot slotCurrent = slots.get(slotNumber);
-            slotCurrent.setVehicule(vehicule, cantOfHours);
-            slots.add(slotCurrent);
+        if(slotNumber < 0 || slotNumber >= slotCant){
+            throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
         }
+        Slot slotCurrent = slots.get(slotNumber);
+        if(slotCurrent.getOcuppied()){
+            throw new IllegalStateException("Slot ya ocupado: " + slotNumber);
+        }
+        slotCurrent.setVehicule(vehicule, cantOfHours);
     }
 
-    public boolean getSlotOcuppied(int slotNumber){
-        return slotNumber >= 1 && slotNumber < slotCant;
+    public boolean isSlotInRange(int slotNumber){
+        return slotNumber >= 0 && slotNumber < slotCant;
     }
 
     public void removeVehiculeInSlot(int slotNumber){
-        if(getSlotOcuppied(slotNumber)){
+        if(isSlotInRange(slotNumber)){
             Slot slotCurrent = slots.get(slotNumber);
             slotCurrent.removeVehicleInSlot();
-            slots.add(slotCurrent);
         }
     }
 
@@ -72,6 +74,14 @@ public class Floor {
 
     }
 
+    public String getSlotData(int slotNumber){
+        return slots.get(slotNumber).toString();
+    }
+
+    public boolean checkIfSlotIsOcuppied(int slotNumber){
+        return slots.get(slotNumber).getOcuppied();
+    }
+
     @Override
     public String toString(){
         String out = "";
@@ -80,9 +90,11 @@ public class Floor {
             String slotStatus = slots.get(i).getStatus();
             if(slotStatus.equals("Ocupado")){
                 String vehiclePlate = slots.get(i).getVehiclePlate();
-                out += "| " + "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " |" + slotStatus + " |" + vehiclePlate;
+                out += "| " + "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " |" + slotStatus + " |" + vehiclePlate + " |";
             }
-            out += "| "+  "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " | " + slotStatus + " |";
+            else{
+                out += "| "+  "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " | " + slotStatus + " |";
+            }
             if(i < slotCant -1) out += "\n";
         }
         return out;

@@ -60,4 +60,18 @@ public class Slot {
         return vehicleInSlot.getVehiclePlate();
     }
 
+    @Override 
+    public String toString(){
+        String out = vehicleInSlot.toString() + "\n";
+        out += "Hora de ingreso del vehiculo: " + checkIn.toLocalTime().toString();
+        out += "Hora prevista del egreso del vehiculo: " + checkOut.toLocalTime().toString() + "\n";
+        if(hasExtraCharge()){
+            out += "Cuenta con cargo extra";
+        }
+        else{
+            out += "No cuenta con cargo extra";
+        }
+        return out;
+    }
+
 }

@@ -17,4 +17,12 @@ public class Vehicle {
     public VehicleType getVehicleType(){
         return vehicleT;
     }
+
+    @Override 
+    public String toString(){
+        String vehicleType = vehicleT.getType();
+        String out = "Tipo de Vehiculo: " + vehicleType + "\n";
+        out += "Matricula del Vehiculo: " + vehiclePlate;
+        return out;
+    }
 }

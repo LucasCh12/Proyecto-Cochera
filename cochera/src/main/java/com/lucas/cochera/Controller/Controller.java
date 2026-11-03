@@ -36,18 +36,23 @@ public class Controller {
             case 1:
                 Vehicle vehicle = view.printCommandOne();
                 int slotNumber = view.getSlotNumber();
-                engine.setVehicleInSlot(slotNumber, vehicle);
+                int cantOfHours = view.getCantOfHours();
+                engine.setVehicleInSlot(slotNumber, vehicle,cantOfHours);
                 break;
             case 2:
-                
+                slotNumber = view.getSlotNumber();
+                engine.removeVehicleInSlot(slotNumber);
                 break;
             case 3:
-              
+                slotNumber = view.getSlotNumber();
+                String data = engine.getVehicleDataInSlot(slotNumber);
+                view.printVehicleInSlotData(data);
                 break;
             default:
                
                 break;
         }
+        printMainMenu();
     }
 
 

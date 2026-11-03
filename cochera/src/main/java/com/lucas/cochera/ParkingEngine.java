@@ -105,25 +105,47 @@ public class ParkingEngine {
     }
 
     
-    public void setVehicleInSlot(int slotNumber, Vehicle vehicle) {
+    public void setVehicleInSlot(int slotNumber, Vehicle vehicle, int cantOfHours) {
+        int floorIndex = currentFloorNumber - 1;
+        int slotIndex  = slotNumber - 1;   // usuario ingresa 1-based
+        Floor floor = floors.get(floorIndex);
+        if (floor.checkIfSlotIsOcuppied(slotIndex)) {
+            throw new IllegalStateException("Slot ya ocupado");
+        }
+        floor.setVehiculeInSlot(slotIndex, vehicle, cantOfHours);
+    }
+
+    public void removeVehicleInSlot(int slotNumber) {
+        int floorIndex = currentFloorNumber - 1;
+        int slotIndex  = slotNumber - 1;  
+        Floor floor = floors.get(floorIndex);
+        if (floor.checkIfSlotIsOcuppied(slotIndex)) {
+          floor.removeVehiculeInSlot(slotIndex);  
+        }
+    }
+    
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+        // TODO Auto-generated method stub
+        return super.clone();
+    }
+
+    private boolean slotIsOcuppied(int slotNumber){
+        return floors.get(currentFloorNumber-1).checkIfSlotIsOcuppied(slotNumber-1);
     }
 
     
-    public Vehicle getVehicleInSlot(int slotNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getVehicleInSlot'");
+    public String getVehicleDataInSlot(int slotNumber) {
+        int floorIndex = currentFloorNumber - 1;
+        int slotIndex  = slotNumber - 1;  
+        Floor floor = floors.get(floorIndex);
+        return floor.getSlotData(slotIndex);
     }
 
     
     public void addNewFloor(int slotNumber) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'addNewFloor'");
-    }
-
-    
-    public void removeVehicleInSlot(int slotNumber) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeVehicleInSlot'");
     }
 
     

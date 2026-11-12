@@ -193,6 +193,12 @@ class CocheraApplicationTests {
         }
 
         EasyMock.verify(view);
+
+        /**
+         * Cuando testeas un método en aislamiento (como setSlotsInFloors()), solo mockeás lo que ese método consume. 
+         * printWelcomeAndSetPassw() y printSetFloors() los consume startApp(), así que no van acá. 
+         * Si los dejás, verify los reclama.
+         */
     }
 
 }

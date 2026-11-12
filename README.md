@@ -4,13 +4,13 @@ Sistema de gestión de cochera (pisos, slots, vehículos, tickets y usuarios) qu
 
 ## Roadmap
 
-### Fase 1: MVC consola puro (Java SE) — ✅ completada
+### Fase 1: MVC consola puro (Java SE) — 🚧 en progreso
 - Separación de responsabilidades (Model / View / Controller)
 - POO
 - Colecciones
 - Testing con JUnit 5 + EasyMock
 
-### Fase 2: Spring Boot + Base de datos — 🚧 en progreso
+### Fase 2: Spring Boot + Base de datos — ⏳ pendiente
 - JPA / Hibernate
 - Repositorios
 - Transacciones

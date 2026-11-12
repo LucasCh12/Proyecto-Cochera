@@ -23,6 +23,10 @@ public class ParkingEngine {
         this.floors = new ArrayList<>();
     }
 
+    public int getNumberOfFloors(){
+        return numberOfFloors;
+    }
+
     public void setNumberOfFloors(int numberOfFloors){
         this.numberOfFloors = numberOfFloors;
     }
@@ -64,9 +68,8 @@ public class ParkingEngine {
 
     public void createFloor(int slotCant){
         if(checkAdmin()){
-            Floor floorAux = new Floor(numberOfFloors, slotCant); 
+            Floor floorAux = new Floor(floors.size(), slotCant);
             floors.add(floorAux);
-            numberOfFloors++; 
             if(currentFloorNumber == 0){
                 currentFloorNumber = 1;
                 currentFloor = floors.get(0);

@@ -10,6 +10,7 @@ public class View {
     public View(){
         this.scanner = new Scanner(System.in);
     }
+    
     public String printWelcomeAndSetPassw(){
         System.out.print("Bienvenido a la aplicacion de cochera!!!, ingrese una contraseña para usar como administrador: ");
         String adminPassw = scanner.nextLine();
@@ -21,6 +22,10 @@ public class View {
         int cantFloors = scanner.nextInt();
         scanner.nextLine(); 
         return cantFloors;
+    }
+
+    public void clearInput(){
+        scanner.nextLine();
     }
 
     public int setSlotsForFloor(int floorNumber){
@@ -102,6 +107,10 @@ public class View {
 
     public void printVehicleInSlotData(String data){
         System.out.println(data);
+    }
+
+    public void printThrowMessage(String msg){
+        System.out.println(msg);
     }
 
     

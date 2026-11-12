@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.util.InputMismatchException;
+
 import org.easymock.EasyMock;
 
 
@@ -58,7 +60,7 @@ class CocheraApplicationTests {
         controll.startApp();
 
         try {
-            controll.printMainMenu();
+            controll.mainMenu();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             //nada
@@ -117,7 +119,7 @@ class CocheraApplicationTests {
         Controller controll = new Controller(view, engine);
         controll.startApp();
         try {
-            controll.printMainMenu();
+            controll.mainMenu();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             //nada
@@ -129,6 +131,68 @@ class CocheraApplicationTests {
         String slots = engine.getSlotsInCurrentFloor();
         assertTrue(slots.contains("| Piso 1 | Slot 1 | Disponible |"));
         assertTrue(slots.contains("| Piso 1 | Slot 2 |Ocupado |aaa 111 |"));
+    }
+
+    @Test
+    public void testFailInputInFloorNumber(){
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        EasyMock.expect(view.printSetFloors())
+                .andThrow(new InputMismatchException());
+        view.printThrowMessage("Error: ingrese números únicamente.");
+        EasyMock.expectLastCall();
+        view.clearInput();
+        EasyMock.expectLastCall();
+
+        // segunda vuelta: cortamos el loop con una excepción que NO sea InputMismatchException
+        EasyMock.expect(view.printSetFloors())
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        try {
+            controll.setNumberOfFloors();   
+            fail("Debió cortar con la excepción");
+        } catch (RuntimeException e) {
+            // ok
+        }
+
+        EasyMock.verify(view);
+    }
+
+   @Test
+    public void testFailSlotNumber(){
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        EasyMock.expect(view.setSlotsForFloor(0))
+            .andThrow(new InputMismatchException());
+
+        view.printThrowMessage("Error: ingrese números únicamente.");
+        EasyMock.expectLastCall();
+        view.clearInput();
+        EasyMock.expectLastCall();
+
+        // segunda vuelta: cortamos el loop con una excepción que NO sea InputMismatchException
+        EasyMock.expect(view.setSlotsForFloor(0))
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        engine.setAdminPassword("lucas");
+        engine.setNumberOfFloors(2);
+
+        try {
+            controll.setSlotsInFloors();
+            fail("Debió cortar con la excepción");
+        } catch (RuntimeException e) {
+            // ok
+        }
+
+        EasyMock.verify(view);
     }
 
 }

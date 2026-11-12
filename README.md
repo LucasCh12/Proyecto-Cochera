@@ -1,35 +1,35 @@
-# Proyecto Cochera
+# Cochera Project
 
-Sistema de gestión de cochera (pisos, slots, vehículos, tickets y usuarios) que expondré en 3 etapas evolutivas para mostrar el paso de Java SE a Spring Boot con API REST.
+A parking lot management system (floors, slots, vehicles, tickets, and users) that I will showcase in 3 evolutionary stages to demonstrate the transition from Java SE to Spring Boot with a REST API.
 
 ## Roadmap
 
-### Fase 1: MVC consola puro (Java SE) — 🚧 en progreso
-- Separación de responsabilidades (Model / View / Controller)
-- POO
-- Colecciones
-- Testing con JUnit 5 + EasyMock
+### Phase 1: Pure console MVC (Java SE) — 🚧 in progress
+- Separation of concerns (Model / View / Controller)
+- OOP
+- Collections
+- Testing with JUnit 5 + EasyMock
 
-### Fase 2: Spring Boot + Base de datos — ⏳ pendiente
+### Phase 2: Spring Boot + Database — ⏳ pending
 - JPA / Hibernate
-- Repositorios
-- Transacciones
-- Migraciones con Flyway o Liquibase
+- Repositories
+- Transactions
+- Migrations with Flyway or Liquibase
 
-### Fase 3: API REST + Front simple — ⏳ pendiente
-- Controllers REST
+### Phase 3: REST API + Simple Frontend — ⏳ pending
+- REST Controllers
 - DTOs
-- Validación
-- Manejo de errores con `@ControllerAdvice`
-- Front simple con HTML + JS
+- Validation
+- Error handling with `@ControllerAdvice`
+- Simple frontend with HTML + JS
 
-## Estructura del repositorio
-- `console-app`: Fase 1 (MVC consola)
-- `spring-boot-db`: Fase 2
-- `api-rest`: Fase 3
-- `main`: versión más reciente estable
+## Repository structure
+- `console-app`: Phase 1 (console MVC)
+- `spring-boot-db`: Phase 2
+- `api-rest`: Phase 3
+- `main`: latest stable version
 
-## Cómo ejecutar (Fase 1)
+## How to run (Phase 1)
 ```bash
 ./mvnw clean test
 ./mvnw spring-boot:run

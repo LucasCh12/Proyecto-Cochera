@@ -46,6 +46,14 @@ Funcionamiento:
             *consultar datos del vehiculo en dicho slot.
     *mostrar ingresar como administrador para acceder a metodos como lo son: agregar un piso, cambiar slots de x piso,
     modificar las tarifas de los vehiculos y/o su cargo extra.
+
+    Cosas a implementar:
+    [+] Agregar un vehiculo.
+    [+] Eliminar un vehiculo.
+    [] Listar datos de un vehiculo.
+    [] Generar los tickets al eliminar un auto.
+    [] Listar todos los tickets de un slot.
+    [] Saber donde esta un auto segun x matricula.
     
 
 

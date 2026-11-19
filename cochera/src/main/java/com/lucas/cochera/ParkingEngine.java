@@ -87,14 +87,9 @@ public class ParkingEngine {
         return false;
     }
 
-    
     public void changeFloor(int floorNumber) {
-        if(checkAdmin()){
-            if (floorNumber != this.numberOfFloors && isFloorNumberOK(floorNumber)){
-                this.currentFloor = floors.get(floorNumber);
-                this.currentFloorNumber = floorNumber;
-            }  
-        }
+       currentFloor = floors.get(floorNumber-1);
+       currentFloorNumber = floorNumber;
     }
 
     public void changeToAdmin(String passW){
@@ -138,9 +133,10 @@ public class ParkingEngine {
         int floorIndex = currentFloorNumber - 1;
         int slotIndex  = slotNumber - 1;  
         Floor floor = floors.get(floorIndex);
-        if (floor.checkIfSlotIsOcuppied(slotIndex)) {
-          floor.removeVehiculeInSlot(slotIndex);  
+        if (!floor.checkIfSlotIsOcuppied(slotIndex)) {
+          throw new IllegalStateException("Slot sin auto para borrar"); 
         }
+        floor.removeVehiculeInSlot(slotIndex); 
     }
     
     @Override

@@ -24,6 +24,13 @@ public class View {
         return cantFloors;
     }
 
+    public int getFloorNumber(){
+        System.out.print("Ingrese el piso: ");
+        int floorNumber = scanner.nextInt();
+        scanner.nextLine(); 
+        return floorNumber;
+    }
+
     public void clearInput(){
         scanner.nextLine();
     }

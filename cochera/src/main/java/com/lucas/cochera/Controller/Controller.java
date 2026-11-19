@@ -61,32 +61,49 @@ public class Controller {
         setAdminPassword();
         setNumberOfFloors();
         setSlotsInFloors();
+        engine.setNormalUser();
     }
 
     public void mainMenu(){
         view.cleanConsole();
-        engine.setNormalUser();
         int commandNumber = view.printMainMenu(engine.getUserType(), engine.getCurrentFloorNumber(), engine.getSlotsInCurrentFloor());
         executeCommand(commandNumber);
     }
 
+
+    //El flujo de la funcion es ejecutar un comando, si tira error el engine cathchearlo, imprimir el error y seguir con la app normal.
     public void executeCommand(int commandNumber){
         switch (commandNumber) {
             case 1:
-                Vehicle vehicle = view.printCommandOne();
-                int slotNumber = view.getSlotNumber();
-                int cantOfHours = view.getCantOfHours();
-                engine.setVehicleInSlot(slotNumber, vehicle,cantOfHours);
+                try {
+                    Vehicle vehicle = view.printCommandOne();
+                    int slotNumber = view.getSlotNumber();
+                    int cantOfHours = view.getCantOfHours();
+                    engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);
+                } catch (IllegalStateException e) {
+                    view.printThrowMessage("Error: " + e.getMessage());
+                } catch (IndexOutOfBoundsException e) {
+                    view.printThrowMessage("Error: el slot o piso no existe.");
+                }
                 break;
             case 2:
-                slotNumber = view.getSlotNumber();
-                engine.removeVehicleInSlot(slotNumber);
+                try {
+                    int slotNumber = view.getSlotNumber();
+                    engine.removeVehicleInSlot(slotNumber);
+                } catch (IllegalStateException e) {
+                    view.printThrowMessage("Error: " + e.getMessage());
+                } catch (IndexOutOfBoundsException e) {
+                    view.printThrowMessage("Error: el slot o piso no existe.");
+                }
                 break;
             case 3:
-                slotNumber = view.getSlotNumber();
+                int slotNumber = view.getSlotNumber();
                 String data = engine.getVehicleDataInSlot(slotNumber);
                 view.printVehicleInSlotData(data);
                 break;
+            case 6:
+                int floorNumber = view.getFloorNumber();
+                engine.changeFloor(floorNumber);
             default:
                
                 break;

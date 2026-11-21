@@ -78,6 +78,10 @@ public class Floor {
         return slots.get(slotNumber).toString();
     }
 
+    public int getSlotCant(){
+        return slotCant;
+    }
+
     public boolean checkIfSlotIsOcuppied(int slotNumber){
         return slots.get(slotNumber).getOcuppied();
     }

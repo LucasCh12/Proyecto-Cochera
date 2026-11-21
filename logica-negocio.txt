@@ -54,6 +54,10 @@ Funcionamiento:
     [] Generar los tickets al eliminar un auto.
     [] Listar todos los tickets de un slot.
     [] Saber donde esta un auto segun x matricula.
+
+    Cosas a cambiar:
+    [] Que al eliminar o ingresar un auto, primero te descarte por el numero de slot erroneo o por las horas erroneas, que no cree todo el auto primero.
+
     
 
 

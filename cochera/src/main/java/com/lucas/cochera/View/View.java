@@ -105,6 +105,12 @@ public class View {
         return cantOfHours;
     }
 
+    public void standBy(){
+        System.out.print("Ingrese cualquier numero para volver al menu principal: ");
+        int standBy = scanner.nextInt();
+        scanner.nextLine();
+    }
+
     public int getSlotNumber(){
         System.out.print("Ingrese numero de slot: ");
         int slotNumber = scanner.nextInt();

@@ -99,7 +99,9 @@ public class Controller {
             case 3:
                 int slotNumber = view.getSlotNumber();
                 String data = engine.getVehicleDataInSlot(slotNumber);
+                view.cleanConsole();
                 view.printVehicleInSlotData(data);
+                view.standBy();
                 break;
             case 6:
                 int floorNumber = view.getFloorNumber();
@@ -110,8 +112,5 @@ public class Controller {
         }
         mainMenu();
     }
-
-
-
 
 }

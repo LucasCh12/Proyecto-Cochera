@@ -1,0 +1,9 @@
+Pasos para compilar:
+
+1: En cochera ejecutar ./mvnw clean package para generar el .jar en target/cochera.Snapshot.jar.
+2: Configurar el launch4j con lo siguiente en basic:
+    +Output file: F:\Documentos-2\Codigo\Proyecto-Cochera\cochera\target\cochera.exe
+    +jar: F:\Documentos-2\Codigo\Proyecto-Cochera\cochera\target\cochera-0.0.1-SNAPSHOT.jar
+3: Configurar el launch4j con lo siguiente en JRE:
+    +JRE paths: C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot\bin
+4: En header el Header type tildarlo en Console.

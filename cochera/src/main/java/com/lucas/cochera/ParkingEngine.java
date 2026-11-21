@@ -123,6 +123,8 @@ public class ParkingEngine {
         int floorIndex = currentFloorNumber - 1;
         int slotIndex  = slotNumber - 1;   // usuario ingresa 1-based
         Floor floor = floors.get(floorIndex);
+        if(slotIndex <= 0 || slotIndex > floor.getSlotCant()) throw new IllegalStateException("No existe este numero de Slot");
+        if(cantOfHours <= 0) throw new IllegalStateException("Cantidad de horas incorrecta");
         if (floor.checkIfSlotIsOcuppied(slotIndex)) {
             throw new IllegalStateException("Slot ya ocupado");
         }

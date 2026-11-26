@@ -6,9 +6,6 @@ import java.util.ArrayList;
 
 public class Slot {
 
-    private static final DateTimeFormatter HORA_FORMAT =
-            DateTimeFormatter.ofPattern("HH:mm");
-
     private int slotNumber;
     private boolean isOcuppied;
     private Vehicle vehicleInSlot;
@@ -71,30 +68,18 @@ public class Slot {
         return slotRecord;
     }
 
-    @Override
-    public String toString(){
-
-        String out = "=============================" + "\n";
-        out += "Datos del Vehiculo" + "\n";
-        out += "=============================" + "\n";
-
-        if(vehicleInSlot == null || checkIn == null || checkOut == null){
-            out += "Slot sin vehiculo asignado" + "\n";
-            out += "=============================" + "\n";
-            return out;
-        }
-
-        out += vehicleInSlot.toString() + "\n";
-        out += "Hora de ingreso del vehiculo: " + checkIn.toLocalTime().format(HORA_FORMAT) + "\n";
-        out += "Hora prevista del egreso del vehiculo: " + checkOut.toLocalTime().format(HORA_FORMAT) + "\n";
-        if(hasExtraCharge()){
-            out += "Cuenta con cargo extra" + "\n";
-        }
-        else{
-            out += "No cuenta con cargo extra" + "\n";
-        }
-        out += "=============================" + "\n";
-        return out;
+    public Vehicle getVehicle(){
+        return this.vehicleInSlot;
     }
+
+    public LocalDateTime getCheckIn(){
+        return checkIn;
+    }
+
+    public LocalDateTime getCheckOut(){
+        return checkOut;
+    }
+
+
 
 }

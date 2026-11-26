@@ -31,6 +31,10 @@ public class Floor {
         return true;
     }
 
+    public ArrayList<Slot> getSlots(){
+        return slots;
+    }
+
     public void setVehiculeInSlot(int slotNumber, Vehicle vehicule, int cantOfHours){
         if(slotNumber < 0 || slotNumber >= slotCant){
             throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
@@ -74,35 +78,17 @@ public class Floor {
 
     }
 
-    public String getSlotData(int slotNumber){
-        return slots.get(slotNumber).toString();
-    }
+    public Slot getSlot(int slotNumber) { return slots.get(slotNumber); }
 
     public int getSlotCant(){
         return slotCant;
     }
 
+    public int getFloorNumber (){
+        return this.floorNumber;
+    }
+
     public boolean checkIfSlotIsOcuppied(int slotNumber){
         return slots.get(slotNumber).getOcuppied();
     }
-
-    @Override
-    public String toString(){
-        String out = "";
-        for(int i = 0; i< slotCant; i++){
-            int currentSlotNumber = i+1;
-            String slotStatus = slots.get(i).getStatus();
-            if(slotStatus.equals("Ocupado")){
-                String vehiclePlate = slots.get(i).getVehiclePlate();
-                out += "| " + "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " |" + slotStatus + " |" + vehiclePlate + " |";
-            }
-            else{
-                out += "| "+  "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " | " + slotStatus + " |";
-            }
-            if(i < slotCant -1) out += "\n";
-        }
-        return out;
-
-    }
-
 }

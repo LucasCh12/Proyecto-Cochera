@@ -1,6 +1,11 @@
 package com.lucas.cochera.View;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Scanner;
 
+import com.lucas.cochera.Model.Floor;
+import com.lucas.cochera.Model.Slot;
 import com.lucas.cochera.Model.Vehicle;
 import com.lucas.cochera.Model.VehicleType;
 
@@ -49,13 +54,13 @@ public class View {
         }
     }
 
-    public int printMainMenu(String userType, int currentFloor, String slotsInFloor){
+    public int printMainMenu(String userType, int currentFloorNumber, String slotsBlock){
         System.out.println("=============================");
         System.out.println("Tipo de Usuario: " + userType);
         System.out.println("=============================");
-        System.out.println("Piso actual: " + currentFloor);
+        System.out.println("Piso actual: " + currentFloorNumber);
         System.out.println("=============================");
-        System.out.println(slotsInFloor);
+        System.out.println(slotsBlock);
         System.out.println("=============================");
         System.out.println("Comandos: \n");
         System.out.println("1: Ingresar un auto");
@@ -71,6 +76,56 @@ public class View {
         scanner.nextLine(); 
         return commandNumber;
     }
+
+     public String formatSlots(Floor floor){
+        String out = "";
+        int slotCant = floor.getSlotCant();
+        int floorNumber = floor.getFloorNumber();
+        ArrayList<Slot> slots = floor.getSlots();
+        for(int i = 0; i< slotCant; i++){
+            int currentSlotNumber = i+1;
+            String slotStatus = slots.get(i).getStatus();
+            if(slotStatus.equals("Ocupado")){
+                String vehiclePlate = slots.get(i).getVehiclePlate();
+                out += "| " + "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " |" + slotStatus + " |" + vehiclePlate + " |";
+            }
+            else{
+                out += "| "+  "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " | " + slotStatus + " |";
+            }
+            if(i < slotCant -1) out += "\n";
+        }
+        return out;
+    }
+
+    public String formatSlotData(Slot slot){
+        Vehicle vehicleInSlot = slot.getVehicle();
+        LocalDateTime checkIn = slot.getCheckIn();
+        LocalDateTime checkOut = slot.getCheckOut();
+        String out = "=============================" + "\n";
+        out += "Datos del Vehiculo" + "\n";
+        out += "=============================" + "\n";
+
+        if(vehicleInSlot == null || checkIn == null || checkOut == null){
+            out += "Slot sin vehiculo asignado" + "\n";
+            out += "=============================" + "\n";
+            return out;
+        }
+
+        out += vehicleInSlot.toString() + "\n";
+        out += "Hora de ingreso del vehiculo: " + checkIn.toLocalTime().format(HORA_FORMAT) + "\n";
+        out += "Hora prevista del egreso del vehiculo: " + checkOut.toLocalTime().format(HORA_FORMAT) + "\n";
+        if(slot.hasExtraCharge()){
+            out += "Cuenta con cargo extra" + "\n";
+        }
+        else{
+            out += "No cuenta con cargo extra" + "\n";
+        }
+        out += "=============================" + "\n";
+        return out;
+    }
+
+    private static final DateTimeFormatter HORA_FORMAT =
+            DateTimeFormatter.ofPattern("HH:mm");
 
     public Vehicle printCommandOne(){
         System.out.print("Ingrese tipo de Vehiculo: ");
@@ -103,6 +158,10 @@ public class View {
         int cantOfHours = scanner.nextInt();
         scanner.nextLine(); 
         return cantOfHours;
+    }
+
+    public void printSlotData(Slot slot) {
+        System.out.println(formatSlotData(slot));
     }
 
     public void standBy(){

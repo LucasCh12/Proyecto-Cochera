@@ -3,6 +3,7 @@ package com.lucas.cochera.Controller;
 import java.util.InputMismatchException;
 
 import com.lucas.cochera.ParkingEngine;
+import com.lucas.cochera.Model.Slot;
 import com.lucas.cochera.Model.Vehicle;
 import com.lucas.cochera.View.View;
 
@@ -66,7 +67,12 @@ public class Controller {
 
     public void mainMenu(){
         view.cleanConsole();
-        int commandNumber = view.printMainMenu(engine.getUserType(), engine.getCurrentFloorNumber(), engine.getSlotsInCurrentFloor());
+        String slotsBlock = view.formatSlots(engine.getCurrentFloor());
+        int commandNumber = view.printMainMenu(
+            engine.getUserType(),
+            engine.getCurrentFloorNumber(),
+            slotsBlock
+        );
         executeCommand(commandNumber);
     }
 
@@ -97,15 +103,22 @@ public class Controller {
                 }
                 break;
             case 3:
-                int slotNumber = view.getSlotNumber();
-                String data = engine.getVehicleDataInSlot(slotNumber);
-                view.cleanConsole();
-                view.printVehicleInSlotData(data);
-                view.standBy();
+                try {
+                    int slotNumber = view.getSlotNumber();
+                    Slot data = engine.getSlot(slotNumber);
+                    view.cleanConsole();
+                    view.printSlotData(data);
+                    view.standBy();
+                } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+                    view.printThrowMessage("Error: el slot o piso no existe.");
+                } catch (IllegalStateException e) {
+                    view.printThrowMessage("Error: " + e.getMessage());
+                }
                 break;
             case 6:
                 int floorNumber = view.getFloorNumber();
                 engine.changeFloor(floorNumber);
+                break;
             default:
                
                 break;

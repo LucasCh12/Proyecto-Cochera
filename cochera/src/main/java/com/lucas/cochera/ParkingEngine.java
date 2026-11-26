@@ -98,10 +98,16 @@ public class ParkingEngine {
         }
     }
 
-    public String getSlotsInCurrentFloor(){
-        return currentFloor.toString();
+    public Floor getCurrentFloor() { return currentFloor; }
+
+    public Slot getSlot(int slotNumber) {
+        if (slotNumber < 1 || slotNumber > currentFloor.getSlotCant()) {
+            throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
+        }
+        return currentFloor.getSlot(slotNumber - 1);
     }
-    
+   
+
     public ArrayList<Slot> listAvalibleSlotsInCurrentFloor() {
         return currentFloor.getAvalibleSlots();
     }
@@ -149,14 +155,6 @@ public class ParkingEngine {
 
     private boolean slotIsOcuppied(int slotNumber){
         return floors.get(currentFloorNumber-1).checkIfSlotIsOcuppied(slotNumber-1);
-    }
-
-    
-    public String getVehicleDataInSlot(int slotNumber) {
-        int floorIndex = currentFloorNumber - 1;
-        int slotIndex  = slotNumber - 1;  
-        Floor floor = floors.get(floorIndex);
-        return floor.getSlotData(slotIndex);
     }
 
     

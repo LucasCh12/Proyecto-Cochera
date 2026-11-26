@@ -50,7 +50,7 @@ Funcionamiento:
     Cosas a implementar:
     [+] Agregar un vehiculo.
     [+] Eliminar un vehiculo.
-    [] Listar datos de un vehiculo.
+    [+] Listar datos de un vehiculo.
     [] Generar los tickets al eliminar un auto.
     [] Listar todos los tickets de un slot.
     [] Saber donde esta un auto segun x matricula.

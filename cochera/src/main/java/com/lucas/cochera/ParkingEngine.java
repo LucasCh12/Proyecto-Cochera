@@ -104,6 +104,7 @@ public class ParkingEngine {
         if (slotNumber < 1 || slotNumber > currentFloor.getSlotCant()) {
             throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
         }
+        
         return currentFloor.getSlot(slotNumber - 1);
     }
    
@@ -129,7 +130,7 @@ public class ParkingEngine {
         int floorIndex = currentFloorNumber - 1;
         int slotIndex  = slotNumber - 1;   // usuario ingresa 1-based
         Floor floor = floors.get(floorIndex);
-        if(slotIndex <= 0 || slotIndex > floor.getSlotCant()) throw new IllegalStateException("No existe este numero de Slot");
+        if(slotIndex < 0 || slotIndex > floor.getSlotCant()) throw new IndexOutOfBoundsException("No existe este numero de Slot");
         if(cantOfHours <= 0) throw new IllegalStateException("Cantidad de horas incorrecta");
         if (floor.checkIfSlotIsOcuppied(slotIndex)) {
             throw new IllegalStateException("Slot ya ocupado");
@@ -141,6 +142,7 @@ public class ParkingEngine {
         int floorIndex = currentFloorNumber - 1;
         int slotIndex  = slotNumber - 1;  
         Floor floor = floors.get(floorIndex);
+        if(slotIndex < 0 || slotIndex > floor.getSlotCant() ) throw new IndexOutOfBoundsException("No existe este numero de Slot");
         if (!floor.checkIfSlotIsOcuppied(slotIndex)) {
           throw new IllegalStateException("Slot sin auto para borrar"); 
         }

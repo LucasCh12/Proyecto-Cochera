@@ -89,7 +89,7 @@ public class Controller {
                 } catch (IllegalStateException e) {
                     view.printThrowMessage("Error: " + e.getMessage());
                 } catch (IndexOutOfBoundsException e) {
-                    view.printThrowMessage("Error: el slot o piso no existe.");
+                    view.printThrowMessage("Error: el slot o piso no existe");
                 }
                 break;
             case 2:
@@ -99,20 +99,22 @@ public class Controller {
                 } catch (IllegalStateException e) {
                     view.printThrowMessage("Error: " + e.getMessage());
                 } catch (IndexOutOfBoundsException e) {
-                    view.printThrowMessage("Error: el slot o piso no existe.");
+                    view.printThrowMessage("Error: el slot o piso no existe");
                 }
                 break;
             case 3:
                 try {
                     int slotNumber = view.getSlotNumber();
                     Slot data = engine.getSlot(slotNumber);
-                    view.cleanConsole();
-                    view.printSlotData(data);
-                    view.standBy();
+                    if (!data.getOcuppied()) {
+                        view.printThrowMessage("Error: No hay vehiculos en el slot");
+                    } else {
+                        view.cleanConsole();
+                        view.printSlotData(data);
+                        view.standBy();
+                    }
                 } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
                     view.printThrowMessage("Error: el slot o piso no existe.");
-                } catch (IllegalStateException e) {
-                    view.printThrowMessage("Error: " + e.getMessage());
                 }
                 break;
             case 6:

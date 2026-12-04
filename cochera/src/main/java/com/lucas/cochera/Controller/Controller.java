@@ -5,15 +5,25 @@ import java.util.InputMismatchException;
 import com.lucas.cochera.ParkingEngine;
 import com.lucas.cochera.Model.Slot;
 import com.lucas.cochera.Model.Vehicle;
+import com.lucas.cochera.View.AllSlotFormat;
+import com.lucas.cochera.View.AvailableSlotFormat;
+import com.lucas.cochera.View.FormatType;
+import com.lucas.cochera.View.OccupiedSlotFormat;
 import com.lucas.cochera.View.View;
 
 public class Controller {
     public View view;
     public ParkingEngine engine;
+    public FormatType formatType;
 
     public Controller(View view, ParkingEngine engine){
         this.view = view;
         this.engine = engine;
+        formatType = new AllSlotFormat();
+    }
+
+    public void setFormatType(FormatType formatT){
+        formatType = formatT;
     }
 
     public ParkingEngine getEngine(){
@@ -67,7 +77,7 @@ public class Controller {
 
     public void mainMenu(){
         view.cleanConsole();
-        String slotsBlock = view.formatSlots(engine.getCurrentFloor());
+        String slotsBlock = formatType.formatString(engine.getCurrentFloor());
         int commandNumber = view.printMainMenu(
             engine.getUserType(),
             engine.getCurrentFloorNumber(),
@@ -117,12 +127,21 @@ public class Controller {
                     view.printThrowMessage("Error: el slot o piso no existe.");
                 }
                 break;
+            case 4:
+                setFormatType(new OccupiedSlotFormat());
+                break;
+            case 5:
+                setFormatType(new AvailableSlotFormat());
+                break;
             case 6:
-                int floorNumber = view.getFloorNumber();
+                setFormatType(new AllSlotFormat());
+                break;
+            case 7:
+                int floorNumber = view.getFloorNumberToChange();
                 engine.changeFloor(floorNumber);
                 break;
             default:
-               
+
                 break;
         }
         mainMenu();

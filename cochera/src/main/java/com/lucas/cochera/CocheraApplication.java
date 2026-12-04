@@ -14,11 +14,11 @@ public class CocheraApplication {
 		SpringApplication.run(CocheraApplication.class, args);
 		ParkingEngine engine = new ParkingEngine();
 		View view = new View();
-		
+
 		Controller controll =  new Controller(view, engine);
 		controll.startApp();
 		controll.mainMenu();
-		
+
 	}
 
 }

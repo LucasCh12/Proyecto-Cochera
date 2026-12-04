@@ -15,7 +15,7 @@ public class View {
     public View(){
         this.scanner = new Scanner(System.in);
     }
-    
+
     public String printWelcomeAndSetPassw(){
         System.out.print("Bienvenido a la aplicacion de cochera!!!, ingrese una contraseña para usar como administrador: ");
         String adminPassw = scanner.nextLine();
@@ -25,14 +25,14 @@ public class View {
     public int printSetFloors(){
         System.out.print("Ingrese la cantidad de pisos de la cochera: ");
         int cantFloors = scanner.nextInt();
-        scanner.nextLine(); 
+        scanner.nextLine();
         return cantFloors;
     }
 
-    public int getFloorNumber(){
+    public int getFloorNumberToChange(){
         System.out.print("Ingrese el piso: ");
         int floorNumber = scanner.nextInt();
-        scanner.nextLine(); 
+        scanner.nextLine();
         return floorNumber;
     }
 
@@ -44,7 +44,7 @@ public class View {
         floorNumber++;
         System.out.print("Ingrese la cantidad de lugares para el piso " + floorNumber + ": ");
         int cantSlots = scanner.nextInt();
-        scanner.nextLine(); 
+        scanner.nextLine();
         return cantSlots;
     }
 
@@ -68,14 +68,17 @@ public class View {
         System.out.println("3: Obtener datos de un vehiculo del piso");
         System.out.println("4: Listar solamente los slots ocupados del piso");
         System.out.println("5: Listar solamente los slots disponibles del piso");
-        System.out.println("6: Cambiar piso");
-        System.out.println("7: Cambiar tipo de Usuario");
+        System.out.println("6: Listar todos los slots del piso");
+        System.out.println("7: Cambiar piso");
+        System.out.println("8: Cambiar tipo de Usuario");
         System.out.println("=============================");
         System.out.print("Ingrese el numero de comando para utilizar: ");
         int commandNumber = scanner.nextInt();
-        scanner.nextLine(); 
+        scanner.nextLine();
         return commandNumber;
     }
+
+    public void printSlots(String slotsBlocks){ System.out.println(slotsBlocks);}
 
      public String formatSlots(Floor floor){
         String out = "";
@@ -96,6 +99,42 @@ public class View {
         }
         return out;
     }
+
+    public String formatOnlySlotsAvalible(Floor floor){
+       String out = "";
+       int slotCant = floor.getSlotCant();
+       int floorNumber = floor.getFloorNumber();
+       ArrayList<Slot> slots = floor.getSlots();
+       for(int i = 0; i< slotCant; i++){
+           int currentSlotNumber = i+1;
+           String slotStatus = slots.get(i).getStatus();
+           if(!slotStatus.equals("Ocupado")){
+               out += "| "+  "Piso "
+               + (floorNumber+1) + " | "
+               + "Slot " + currentSlotNumber + " | "
+               + slotStatus + " |";
+           }
+           if(i < slotCant -1) out += "\n";
+       }
+       return out;
+   }
+
+   public String formatOnlySlotsOcuppied(Floor floor){
+      String out = "";
+      int slotCant = floor.getSlotCant();
+      int floorNumber = floor.getFloorNumber();
+      ArrayList<Slot> slots = floor.getSlots();
+      for(int i = 0; i< slotCant; i++){
+          int currentSlotNumber = i+1;
+          String slotStatus = slots.get(i).getStatus();
+          if(slotStatus.equals("Ocupado")){
+              String vehiclePlate = slots.get(i).getVehiclePlate();
+              out += "| " + "Piso " + (floorNumber+1) + " | " + "Slot " + currentSlotNumber + " |" + slotStatus + " |" + vehiclePlate + " |";
+          }
+          if(i < slotCant -1) out += "\n";
+      }
+      return out;
+  }
 
     public String formatSlotData(Slot slot){
         Vehicle vehicleInSlot = slot.getVehicle();
@@ -156,7 +195,7 @@ public class View {
     public int getCantOfHours(){
         System.out.print("Ingrese la cantidad de horas que se quedara el vehiculo: ");
         int cantOfHours = scanner.nextInt();
-        scanner.nextLine(); 
+        scanner.nextLine();
         return cantOfHours;
     }
 
@@ -173,9 +212,9 @@ public class View {
     public int getSlotNumber(){
         System.out.print("Ingrese numero de slot: ");
         int slotNumber = scanner.nextInt();
-        scanner.nextLine(); 
+        scanner.nextLine();
         return slotNumber;
-    }   
+    }
 
     public void printVehicleInSlotData(String data){
         System.out.println(data);
@@ -185,5 +224,5 @@ public class View {
         System.out.println(msg);
     }
 
-    
+
 }

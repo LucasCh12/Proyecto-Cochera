@@ -44,12 +44,10 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock)).andReturn(99);
 
         // --- 2da vuelta: cortamos con excepción ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -92,7 +90,6 @@ class CocheraApplicationTests {
         String expectedSlotsBlock1 =
             "| Piso 1 | Slot 1 | Disponible |\n" +
             "| Piso 1 | Slot 2 | Disponible |";
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(1);
 
         Vehicle vehicle = new Vehicle("aaa 111", VehicleType.BIKE);
@@ -107,12 +104,10 @@ class CocheraApplicationTests {
         // Segunda vuelta: cortamos la recursión con excepción
         view.cleanConsole();
         EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(99);
         
         view.cleanConsole();
         EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -156,7 +151,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 1: agregar aaa 111 en slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -164,7 +158,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: consultar datos del slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(3);
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
 
@@ -176,7 +169,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 3: cortamos ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -229,7 +221,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 1: agregar aaa 111 en slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -237,7 +228,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: consultar datos del slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(3);
         EasyMock.expect(view.getSlotNumber()).andReturn(3);
 
@@ -246,7 +236,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -291,7 +280,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 1: agregar aaa 111 en slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -299,7 +287,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: consultar slot 1 (VACÍO) → rama de error ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(3);
         EasyMock.expect(view.getSlotNumber()).andReturn(1);   // slot 1 (vacío)
 
@@ -308,7 +295,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -349,7 +335,6 @@ class CocheraApplicationTests {
         String expectedSlotsBlock1 =
             "| Piso 1 | Slot 1 | Disponible |\n" +
             "| Piso 1 | Slot 2 | Disponible |";
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(1);
 
         Vehicle vehicle = new Vehicle("aaa 111", VehicleType.BIKE);
@@ -370,17 +355,14 @@ class CocheraApplicationTests {
         String expectedSlotsBlock3 =
             "| Piso 1 | Slot 1 | Disponible |\n" +
             "| Piso 1 | Slot 2 | Disponible |";
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
         view.cleanConsole();
         EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock3);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock3)).andReturn(99);
         
         view.cleanConsole();
         EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(expectedSlotsBlock3);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock3))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -424,7 +406,6 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: add aaa 111 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -432,7 +413,6 @@ class CocheraApplicationTests {
 
         // --- 2da vuelta: intento agregar aaa 122 al mismo slot (falla) ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 122", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -444,7 +424,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -485,7 +464,6 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: add aaa 111 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(4);
@@ -497,7 +475,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -538,7 +515,6 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: add aaa 111 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(0);
@@ -550,7 +526,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -591,7 +566,6 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: add aaa 111 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(-1);
@@ -603,7 +577,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -644,7 +617,6 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: add aaa 111 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -656,7 +628,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -697,7 +668,6 @@ class CocheraApplicationTests {
 
         // --- 1ra vuelta: add aaa 111 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -709,7 +679,6 @@ class CocheraApplicationTests {
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -753,7 +722,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 1: agregar aaa 111 en slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -761,7 +729,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: intentar borrar slot 1 (vacío) → falla ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(1);
         view.printThrowMessage("Error: Slot sin auto para borrar");
@@ -769,7 +736,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -813,7 +779,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 1: agregar aaa 111 en slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -821,7 +786,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: intentar borrar slot 1 (vacío) → falla ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(-1);
         view.printThrowMessage("Error: el slot o piso no existe");
@@ -829,7 +793,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
@@ -873,7 +836,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 1: agregar aaa 111 en slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock1);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1)).andReturn(1);
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
@@ -881,7 +843,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: intentar borrar slot 1 (vacío) → falla ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(4);
         view.printThrowMessage("Error: el slot o piso no existe");
@@ -889,7 +850,6 @@ class CocheraApplicationTests {
 
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.formatSlots(EasyMock.anyObject(Floor.class))).andReturn(slotsBlock2);
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
                 .andThrow(new RuntimeException("STOP_TEST"));
 

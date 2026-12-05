@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import com.lucas.cochera.Model.Floor;
 import com.lucas.cochera.Model.Slot;
+import com.lucas.cochera.Model.Ticket;
 import com.lucas.cochera.Model.Vehicle;
 import com.lucas.cochera.Model.VehicleType;
 
@@ -203,6 +204,19 @@ public class View {
         String vehiclePlate = scanner.nextLine();
         Vehicle vehicleToAdd = new Vehicle(vehiclePlate, vehicleT);
         return vehicleToAdd;
+    }
+
+    public String formatTicket(Ticket slotTicket){
+        String out = "=============================" + "\n";
+        out += "Datos del Ticket" + "\n";
+        out += "=============================" + "\n";
+        out += "Tipo de Vehiculo: " + slotTicket.getVehicleTypeString() + "\n";
+        out += "Matricula del Vehiculo: " + slotTicket.getVehiclePlate() + "\n";
+        out += "Hora de ingreso del vehiculo: " + slotTicket.getCheckIn().toLocalTime().format(HORA_FORMAT) + "\n";
+        out += "Hora de egreso del vehiculo: " + slotTicket.getCheckOut().toLocalTime().format(HORA_FORMAT) + "\n";
+        out += "Cargo total: " + slotTicket.getTotalFee() + "\n";
+        out += "=============================" + "\n";
+        return out;
     }
 
     public int getCantOfHours(){

@@ -18,6 +18,10 @@ public class Ticket {
         this.totalFee = calculateTotalFeee();
     }
 
+    public String getVehicleTypeString(){
+        return vehicleT.toString();
+    }
+
     private boolean hasExtraCharge(){
         LocalDateTime actual = LocalDateTime.now();
         if(actual.isEqual(checkOut) || actual.isBefore(checkOut)) return false;

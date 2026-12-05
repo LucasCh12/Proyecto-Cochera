@@ -98,6 +98,21 @@ public class ParkingEngine {
         }
     }
 
+    public ArrayList<Integer> searchVehicle(String vehiclePlate){
+        ArrayList<Integer> out = new ArrayList<>();
+        for(Floor f: floors){
+            ArrayList<Slot> slots = f.getSlots();
+            for(Slot s: slots){
+                if(s.getOcuppied() && s.getVehiclePlate().equals(vehiclePlate)){
+                    out.add(f.getFloorNumber()+1);
+                    out.add(s.getSlotNumber()+1);
+                }
+            }
+        }
+        if(out.size() == 0) throw new IllegalStateException("El vehiculo no esta en la cochera");
+        return out;
+    }
+
     public Floor getCurrentFloor() { return currentFloor; }
 
     public Slot getSlot(int slotNumber) {

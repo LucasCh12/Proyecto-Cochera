@@ -18,7 +18,7 @@ public class Floor {
 
     public void setSlots(){
         for(int i = 0; i < slotCant; i++){
-            slots.add(new Slot(i));
+            slots.add(new Slot(i, floorNumber));
         }
     }
 

@@ -63,19 +63,27 @@ public class View {
         System.out.println(slotsBlock);
         System.out.println("=============================");
         System.out.println("Comandos: \n");
-        System.out.println("1: Ingresar un auto");
-        System.out.println("2: Eliminar un auto");
-        System.out.println("3: Obtener datos de un vehiculo del piso");
-        System.out.println("4: Listar solamente los slots ocupados del piso");
-        System.out.println("5: Listar solamente los slots disponibles del piso");
-        System.out.println("6: Listar todos los slots del piso");
-        System.out.println("7: Cambiar piso");
-        System.out.println("8: Cambiar tipo de Usuario");
+        System.out.println("1: Ingresar un vehiculo");
+        System.out.println("2: Eliminar un vehiculo");
+        System.out.println("3: Buscar un vehiculo");
+        System.out.println("4: Obtener datos de un vehiculo del piso");
+        System.out.println("5: Listar solamente los slots ocupados del piso");
+        System.out.println("6: Listar solamente los slots disponibles del piso");
+        System.out.println("7: Listar todos los slots del piso");
+        System.out.println("8: Ver registro de tickets en slot");
+        System.out.println("9: Cambiar piso");
+        System.out.println("10: Cambiar tipo de Usuario");
         System.out.println("=============================");
         System.out.print("Ingrese el numero de comando para utilizar: ");
         int commandNumber = scanner.nextInt();
         scanner.nextLine();
         return commandNumber;
+    }
+
+    public String getVehiclePlate(){
+        System.out.print("Ingrese la matricula del auto a buscar: ");
+        String out = scanner.nextLine();
+        return out;
     }
 
     public void printSlots(String slotsBlocks){ System.out.println(slotsBlocks);}
@@ -98,6 +106,11 @@ public class View {
             if(i < slotCant -1) out += "\n";
         }
         return out;
+    }
+
+    public void printVehicleLocation(int floorN, int slotN){
+        
+        System.out.println("El vehiculo esta en el piso: " + floorN + " en el slot: " + slotN);
     }
 
     public String formatOnlySlotsAvalible(Floor floor){

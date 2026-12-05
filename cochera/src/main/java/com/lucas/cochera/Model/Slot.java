@@ -12,12 +12,17 @@ public class Slot {
     private ArrayList<Ticket> slotRecord;
     private LocalDateTime checkIn;
     private LocalDateTime checkOut;
+    private int floorNumber;
 
-    public Slot(int slotNumber) {
+    public Slot(int slotNumber, int floorNumber) {
         this.slotNumber = slotNumber;
         this.isOcuppied = false;
         this.vehicleInSlot = null;
         this.slotRecord = new ArrayList<>();
+    }
+
+    public int getFloorNumber(){
+        return this.floorNumber;
     }
 
     public void setVehicule(Vehicle vehicule, int cantOfHours) {
@@ -44,6 +49,10 @@ public class Slot {
             checkIn = null;
             checkOut = null;
         }
+    }
+
+    public int getSlotNumber(){
+        return slotNumber;
     }
 
     public boolean getOcuppied(){

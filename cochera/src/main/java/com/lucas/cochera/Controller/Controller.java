@@ -1,5 +1,6 @@
 package com.lucas.cochera.Controller;
 
+import java.util.ArrayList;
 import java.util.InputMismatchException;
 
 import com.lucas.cochera.ParkingEngine;
@@ -97,9 +98,13 @@ public class Controller {
                     int cantOfHours = view.getCantOfHours();
                     engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);
                 } catch (IllegalStateException e) {
+                    view.cleanConsole();
                     view.printThrowMessage("Error: " + e.getMessage());
+                    view.standBy();
                 } catch (IndexOutOfBoundsException e) {
+                    view.cleanConsole();
                     view.printThrowMessage("Error: el slot o piso no existe");
+                    view.standBy();
                 }
                 break;
             case 2:
@@ -107,12 +112,31 @@ public class Controller {
                     int slotNumber = view.getSlotNumber();
                     engine.removeVehicleInSlot(slotNumber);
                 } catch (IllegalStateException e) {
+                    view.cleanConsole();
                     view.printThrowMessage("Error: " + e.getMessage());
+                    view.standBy();
                 } catch (IndexOutOfBoundsException e) {
+                    view.cleanConsole();
                     view.printThrowMessage("Error: el slot o piso no existe");
+                    view.standBy();
                 }
                 break;
             case 3:
+                try {
+                    String vehiclePlate = view.getVehiclePlate();
+                    ArrayList<Integer> location = engine.searchVehicle(vehiclePlate);
+                    int floorNumber = location.get(0);
+                    int slotNumber = location.get(1);
+                    view.cleanConsole();
+                    view.printVehicleLocation(floorNumber, slotNumber);
+                    view.standBy();
+                } catch (IllegalStateException e){
+                    view.cleanConsole();
+                    view.printThrowMessage(e.getMessage());
+                    view.standBy();
+                }
+                break;
+            case 4:
                 try {
                     int slotNumber = view.getSlotNumber();
                     Slot data = engine.getSlot(slotNumber);
@@ -124,24 +148,25 @@ public class Controller {
                         view.standBy();
                     }
                 } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+                    view.cleanConsole();
                     view.printThrowMessage("Error: el slot o piso no existe.");
+                    view.standBy();
                 }
                 break;
-            case 4:
+            case 5:
                 setFormatType(new OccupiedSlotFormat());
                 break;
-            case 5:
+            case 6:
                 setFormatType(new AvailableSlotFormat());
                 break;
-            case 6:
+            case 7:
                 setFormatType(new AllSlotFormat());
                 break;
-            case 7:
+            case 8:
                 int floorNumber = view.getFloorNumberToChange();
                 engine.changeFloor(floorNumber);
                 break;
             default:
-
                 break;
         }
         mainMenu();

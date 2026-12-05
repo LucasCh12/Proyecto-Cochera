@@ -141,7 +141,9 @@ public class Controller {
                     int slotNumber = view.getSlotNumber();
                     Slot data = engine.getSlot(slotNumber);
                     if (!data.getOcuppied()) {
+                        view.cleanConsole();
                         view.printThrowMessage("Error: No hay vehiculos en el slot");
+                        view.standBy();
                     } else {
                         view.cleanConsole();
                         view.printSlotData(data);

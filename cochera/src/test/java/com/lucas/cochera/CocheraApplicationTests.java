@@ -158,7 +158,7 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: consultar datos del slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(3);
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(4);
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
 
         view.cleanConsole(); EasyMock.expectLastCall();
@@ -228,12 +228,13 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: consultar datos del slot 2 ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(3);
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(4);
         EasyMock.expect(view.getSlotNumber()).andReturn(3);
-
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: el slot o piso no existe.");
         EasyMock.expectLastCall();
-
+        view.standBy();
+        EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2))
@@ -287,12 +288,13 @@ class CocheraApplicationTests {
 
         // --- Vuelta 2: consultar slot 1 (VACÍO) → rama de error ---
         view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(3);
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(4);
         EasyMock.expect(view.getSlotNumber()).andReturn(1);   // slot 1 (vacío)
-
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: No hay vehiculos en el slot");
         EasyMock.expectLastCall();
-
+        view.standBy();
+        EasyMock.expectLastCall();
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
@@ -419,9 +421,11 @@ class CocheraApplicationTests {
         EasyMock.expect(view.getCantOfHours()).andReturn(3);
 
         // el catch atrapa la excepción y muestra el mensaje
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: Slot ya ocupado");
         EasyMock.expectLastCall();
-
+        view.standBy();
+        EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
@@ -468,9 +472,12 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(4);
         EasyMock.expect(view.getCantOfHours()).andReturn(3);
-
+        view.cleanConsole(); EasyMock.expectLastCall();
         // el catch atrapa la excepción y muestra el mensaje
         view.printThrowMessage("Error: el slot o piso no existe");
+        EasyMock.expectLastCall();
+
+        view.standBy();
         EasyMock.expectLastCall();
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
@@ -521,9 +528,10 @@ class CocheraApplicationTests {
         EasyMock.expect(view.getCantOfHours()).andReturn(3);
 
         // el catch atrapa la excepción y muestra el mensaje
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: el slot o piso no existe");
         EasyMock.expectLastCall();
-
+        view.standBy(); EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
@@ -572,9 +580,10 @@ class CocheraApplicationTests {
         EasyMock.expect(view.getCantOfHours()).andReturn(3);
 
         // el catch atrapa la excepción y muestra el mensaje
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: el slot o piso no existe");
         EasyMock.expectLastCall();
-
+        view.standBy(); EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock1))
@@ -621,10 +630,12 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printCommandOne()).andReturn(new Vehicle("aaa 111", VehicleType.BIKE));
         EasyMock.expect(view.getSlotNumber()).andReturn(2);
         EasyMock.expect(view.getCantOfHours()).andReturn(0);
-
+        
         // el catch atrapa la excepción y muestra el mensaje
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: Cantidad de horas incorrecta");
         EasyMock.expectLastCall();
+        view.standBy(); EasyMock.expectLastCall();
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
@@ -674,7 +685,10 @@ class CocheraApplicationTests {
         EasyMock.expect(view.getCantOfHours()).andReturn(-1);
 
         // el catch atrapa la excepción y muestra el mensaje
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: Cantidad de horas incorrecta");
+        EasyMock.expectLastCall();
+        view.standBy();
         EasyMock.expectLastCall();
 
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
@@ -731,7 +745,10 @@ class CocheraApplicationTests {
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(1);
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: Slot sin auto para borrar");
+        EasyMock.expectLastCall();
+        view.standBy();
         EasyMock.expectLastCall();
 
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
@@ -788,7 +805,10 @@ class CocheraApplicationTests {
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(-1);
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: el slot o piso no existe");
+        EasyMock.expectLastCall();
+        view.standBy();
         EasyMock.expectLastCall();
 
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
@@ -845,9 +865,11 @@ class CocheraApplicationTests {
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(4);
+        view.cleanConsole(); EasyMock.expectLastCall();
         view.printThrowMessage("Error: el slot o piso no existe");
         EasyMock.expectLastCall();
-
+        view.standBy();
+        EasyMock.expectLastCall();
         // --- Vuelta 3: el catch NO corta → vuelve al menú. Cortamos acá. ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2))
@@ -880,7 +902,9 @@ class CocheraApplicationTests {
 
         EasyMock.expect(view.printSetFloors())
                 .andThrow(new InputMismatchException());
+       
         view.printThrowMessage("Error: ingrese números únicamente.");
+
         EasyMock.expectLastCall();
         view.clearInput();
         EasyMock.expectLastCall();
@@ -909,7 +933,6 @@ class CocheraApplicationTests {
 
         EasyMock.expect(view.setSlotsForFloor(0))
             .andThrow(new InputMismatchException());
-
         view.printThrowMessage("Error: ingrese números únicamente.");
         EasyMock.expectLastCall();
         view.clearInput();

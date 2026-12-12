@@ -22,7 +22,7 @@ public class Floor {
         }
     }
 
-    public boolean isFull(){
+    public boolean checkIsFull(){
         for(Slot s : slots){
             if(s.getOcuppied() == false){
                 return false;
@@ -44,6 +44,9 @@ public class Floor {
             throw new IllegalStateException("Slot ya ocupado: " + slotNumber);
         }
         slotCurrent.setVehicule(vehicule, cantOfHours);
+        if(checkIsFull()){
+            isFull = true;
+        }
     }
 
     public boolean isSlotInRange(int slotNumber){
@@ -90,5 +93,9 @@ public class Floor {
 
     public boolean checkIfSlotIsOcuppied(int slotNumber){
         return slots.get(slotNumber).getOcuppied();
+    }
+
+    public boolean getIsFull(){
+        return isFull;
     }
 }

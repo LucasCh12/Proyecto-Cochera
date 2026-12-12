@@ -28,7 +28,7 @@ class CocheraApplicationTests {
      */
 
     @Test
-        public void testCreateTwoFloorsTwoSlots() {
+    public void testCreateTwoFloorsTwoSlots() {
         ParkingEngine engine = new ParkingEngine();
         View view = EasyMock.createMock(View.class);
 
@@ -49,6 +49,170 @@ class CocheraApplicationTests {
         // --- 2da vuelta: cortamos con excepción ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock))
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        controll.startApp();
+
+        try {
+            controll.mainMenu();
+            fail("Debió lanzar excepción para cortar la recursión");
+        } catch (RuntimeException e) {
+            // ok
+        }
+
+        EasyMock.verify(view);
+
+        assertEquals(1, engine.getCurrentFloorNumber());
+        View realView = new View();
+        String slots = realView.formatSlots(engine.getCurrentFloor());
+        assertTrue(slots.contains("| Piso 1 | Slot 1 | Disponible |"));
+        assertTrue(slots.contains("| Piso 1 | Slot 2 | Disponible |"));
+    }
+
+    @Test
+    public void testChangeFloorCorrect() {
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        // --- startApp() ---
+        EasyMock.expect(view.printWelcomeAndSetPassw()).andReturn("lucas");
+        EasyMock.expect(view.printSetFloors()).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(0)).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(1)).andReturn(2);
+
+        String expectedSlotsBlock1 =
+            "| Piso 1 | Slot 1 | Disponible |\n" +
+            "| Piso 1 | Slot 2 | Disponible |";
+            
+        String expectedSlotsBlock2 =
+            "| Piso 2 | Slot 1 | Disponible |\n" +
+            "| Piso 2 | Slot 2 | Disponible |";
+
+        view.cleanConsole(); EasyMock.expectLastCall(); 
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(8); 
+        EasyMock.expect(view.getFloorNumberToChange()).andReturn(2);   
+    
+
+        // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
+        view.cleanConsole(); EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 2, expectedSlotsBlock2)).andReturn(99);
+
+        // --- 2da vuelta: cortamos con excepción ---
+        view.cleanConsole(); EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 2, expectedSlotsBlock2))
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        controll.startApp();
+
+        try {
+            controll.mainMenu();
+            fail("Debió lanzar excepción para cortar la recursión");
+        } catch (RuntimeException e) {
+            // ok
+        }
+
+        EasyMock.verify(view);
+
+        assertEquals(2, engine.getCurrentFloorNumber());
+        View realView = new View();
+        String slots = realView.formatSlots(engine.getCurrentFloor());
+        assertTrue(slots.contains("| Piso 2 | Slot 1 | Disponible |"));
+        assertTrue(slots.contains("| Piso 2 | Slot 2 | Disponible |"));
+    }
+
+    @Test
+    public void testChangeFloorWrongLower() {
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        // --- startApp() ---
+        EasyMock.expect(view.printWelcomeAndSetPassw()).andReturn("lucas");
+        EasyMock.expect(view.printSetFloors()).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(0)).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(1)).andReturn(2);
+
+        String expectedSlotsBlock1 =
+            "| Piso 1 | Slot 1 | Disponible |\n" +
+            "| Piso 1 | Slot 2 | Disponible |";
+
+        view.cleanConsole(); EasyMock.expectLastCall(); 
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(8); 
+        EasyMock.expect(view.getFloorNumberToChange()).andReturn(0);
+        view.cleanConsole(); EasyMock.expectLastCall();
+        view.printThrowMessage("Error: el piso no existe.");
+        EasyMock.expectLastCall();
+        view.standBy();
+        EasyMock.expectLastCall();   
+    
+
+        // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
+        view.cleanConsole(); EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(99);
+
+        // --- 2da vuelta: cortamos con excepción ---
+        view.cleanConsole(); EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1))
+                .andThrow(new RuntimeException("STOP_TEST"));
+
+        EasyMock.replay(view);
+
+        Controller controll = new Controller(view, engine);
+        controll.startApp();
+
+        try {
+            controll.mainMenu();
+            fail("Debió lanzar excepción para cortar la recursión");
+        } catch (RuntimeException e) {
+            // ok
+        }
+
+        EasyMock.verify(view);
+
+        assertEquals(1, engine.getCurrentFloorNumber());
+        View realView = new View();
+        String slots = realView.formatSlots(engine.getCurrentFloor());
+        assertTrue(slots.contains("| Piso 1 | Slot 1 | Disponible |"));
+        assertTrue(slots.contains("| Piso 1 | Slot 2 | Disponible |"));
+    }
+
+    @Test
+    public void testChangeFloorWrongHigher() {
+        ParkingEngine engine = new ParkingEngine();
+        View view = EasyMock.createMock(View.class);
+
+        // --- startApp() ---
+        EasyMock.expect(view.printWelcomeAndSetPassw()).andReturn("lucas");
+        EasyMock.expect(view.printSetFloors()).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(0)).andReturn(2);
+        EasyMock.expect(view.setSlotsForFloor(1)).andReturn(2);
+
+        String expectedSlotsBlock1 =
+            "| Piso 1 | Slot 1 | Disponible |\n" +
+            "| Piso 1 | Slot 2 | Disponible |";
+
+        view.cleanConsole(); EasyMock.expectLastCall(); 
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(8); 
+        EasyMock.expect(view.getFloorNumberToChange()).andReturn(3);
+        view.cleanConsole(); EasyMock.expectLastCall();
+        view.printThrowMessage("Error: el piso no existe.");
+        EasyMock.expectLastCall();
+        view.standBy();
+        EasyMock.expectLastCall();   
+    
+
+        // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
+        view.cleanConsole(); EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(99);
+
+        // --- 2da vuelta: cortamos con excepción ---
+        view.cleanConsole(); EasyMock.expectLastCall();
+        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1))
                 .andThrow(new RuntimeException("STOP_TEST"));
 
         EasyMock.replay(view);
@@ -231,7 +395,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(4);
         EasyMock.expect(view.getSlotNumber()).andReturn(3);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot o piso no existe.");
+        view.printThrowMessage("Error: el slot no existe.");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();
@@ -474,7 +638,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.getCantOfHours()).andReturn(3);
         view.cleanConsole(); EasyMock.expectLastCall();
         // el catch atrapa la excepción y muestra el mensaje
-        view.printThrowMessage("Error: el slot o piso no existe");
+        view.printThrowMessage("Error: el slot no existe");
         EasyMock.expectLastCall();
 
         view.standBy();
@@ -529,7 +693,7 @@ class CocheraApplicationTests {
 
         // el catch atrapa la excepción y muestra el mensaje
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot o piso no existe");
+        view.printThrowMessage("Error: el slot no existe");
         EasyMock.expectLastCall();
         view.standBy(); EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
@@ -581,7 +745,7 @@ class CocheraApplicationTests {
 
         // el catch atrapa la excepción y muestra el mensaje
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot o piso no existe");
+        view.printThrowMessage("Error: el slot no existe");
         EasyMock.expectLastCall();
         view.standBy(); EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
@@ -806,7 +970,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(-1);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot o piso no existe");
+        view.printThrowMessage("Error: el slot no existe");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();
@@ -866,7 +1030,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(4);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot o piso no existe");
+        view.printThrowMessage("Error: el slot no existe");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();

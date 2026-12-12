@@ -78,8 +78,8 @@ public class ParkingEngine {
     }
 
     private boolean isFloorNumberOK(int floorNumber){
-        if(floorNumber < numberOfFloors && floorNumber > 1) return true;
-        return false;
+        if(floorNumber > numberOfFloors || floorNumber < 1) return false;
+        return true;
     }
 
     private boolean checkAdmin(){
@@ -88,8 +88,9 @@ public class ParkingEngine {
     }
 
     public void changeFloor(int floorNumber) {
-       currentFloor = floors.get(floorNumber-1);
-       currentFloorNumber = floorNumber;
+        if(!isFloorNumberOK(floorNumber)) throw new IndexOutOfBoundsException();
+        currentFloor = floors.get(floorNumber-1);
+        currentFloorNumber = floorNumber;
     }
 
     public void changeToAdmin(String passW){

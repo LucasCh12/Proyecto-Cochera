@@ -103,7 +103,7 @@ public class Controller {
                     view.standBy();
                 } catch (IndexOutOfBoundsException e) {
                     view.cleanConsole();
-                    view.printThrowMessage("Error: el slot o piso no existe");
+                    view.printThrowMessage("Error: el slot no existe");
                     view.standBy();
                 }
                 break;
@@ -117,7 +117,7 @@ public class Controller {
                     view.standBy();
                 } catch (IndexOutOfBoundsException e) {
                     view.cleanConsole();
-                    view.printThrowMessage("Error: el slot o piso no existe");
+                    view.printThrowMessage("Error: el slot no existe");
                     view.standBy();
                 }
                 break;
@@ -151,7 +151,7 @@ public class Controller {
                     }
                 } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
                     view.cleanConsole();
-                    view.printThrowMessage("Error: el slot o piso no existe.");
+                    view.printThrowMessage("Error: el slot no existe.");
                     view.standBy();
                 }
                 break;
@@ -165,8 +165,14 @@ public class Controller {
                 setFormatType(new AllSlotFormat());
                 break;
             case 8:
-                int floorNumber = view.getFloorNumberToChange();
-                engine.changeFloor(floorNumber);
+                try{
+                    int floorNumber = view.getFloorNumberToChange();
+                    engine.changeFloor(floorNumber);
+                } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+                    view.cleanConsole();
+                    view.printThrowMessage("Error: el piso no existe.");
+                    view.standBy();
+                }
                 break;
             default:
                 break;

@@ -88,7 +88,7 @@ public class ParkingEngine {
     }
 
     public void changeFloor(int floorNumber) {
-        if(!isFloorNumberOK(floorNumber)) throw new IndexOutOfBoundsException();
+        if(!isFloorNumberOK(floorNumber)) throw new IndexOutOfBoundsException("Numero de piso incorrecto");
         currentFloor = floors.get(floorNumber-1);
         currentFloorNumber = floorNumber;
     }
@@ -117,11 +117,10 @@ public class ParkingEngine {
     public Floor getCurrentFloor() { return currentFloor; }
 
     public Slot getSlot(int slotNumber) {
-        if (slotNumber < 1 || slotNumber > currentFloor.getSlotCant()) {
-            throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
-        }
-        
-        return currentFloor.getSlot(slotNumber - 1);
+        if (slotNumber < 1 || slotNumber > currentFloor.getSlotCant()) throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
+        Slot out = currentFloor.getSlot(slotNumber - 1);
+        if(!out.getOcuppied()) throw new IllegalStateException("Error: No hay vehiculos en el slot");
+        return out;
     }
    
 

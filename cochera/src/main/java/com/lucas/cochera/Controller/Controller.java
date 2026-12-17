@@ -91,93 +91,79 @@ public class Controller {
     //El flujo de la funcion es ejecutar un comando, si tira error el engine cathchearlo, imprimir el error y seguir con la app normal.
     public void executeCommand(int commandNumber){
         switch (commandNumber) {
-            case 1:
-                try {
-                    Vehicle vehicle = view.printCommandOne();
-                    int slotNumber = view.getSlotNumber();
-                    int cantOfHours = view.getCantOfHours();
-                    engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);
-                } catch (IllegalStateException e) {
-                    view.cleanConsole();
-                    view.printThrowMessage("Error: " + e.getMessage());
-                    view.standBy();
-                } catch (IndexOutOfBoundsException e) {
-                    view.cleanConsole();
-                    view.printThrowMessage("Error: el slot no existe");
-                    view.standBy();
-                }
-                break;
-            case 2:
-                try {
-                    int slotNumber = view.getSlotNumber();
-                    engine.removeVehicleInSlot(slotNumber);
-                } catch (IllegalStateException e) {
-                    view.cleanConsole();
-                    view.printThrowMessage("Error: " + e.getMessage());
-                    view.standBy();
-                } catch (IndexOutOfBoundsException e) {
-                    view.cleanConsole();
-                    view.printThrowMessage("Error: el slot no existe");
-                    view.standBy();
-                }
-                break;
-            case 3:
-                try {
-                    String vehiclePlate = view.getVehiclePlate();
-                    ArrayList<Integer> location = engine.searchVehicle(vehiclePlate);
-                    int floorNumber = location.get(0);
-                    int slotNumber = location.get(1);
-                    view.cleanConsole();
-                    view.printVehicleLocation(floorNumber, slotNumber);
-                    view.standBy();
-                } catch (IllegalStateException e){
-                    view.cleanConsole();
-                    view.printThrowMessage(e.getMessage());
-                    view.standBy();
-                }
-                break;
-            case 4:
-                try {
-                    int slotNumber = view.getSlotNumber();
-                    Slot data = engine.getSlot(slotNumber);
-                    if (!data.getOcuppied()) {
-                        view.cleanConsole();
-                        view.printThrowMessage("Error: No hay vehiculos en el slot");
-                        view.standBy();
-                    } else {
-                        view.cleanConsole();
-                        view.printSlotData(data);
-                        view.standBy();
-                    }
-                } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
-                    view.cleanConsole();
-                    view.printThrowMessage("Error: el slot no existe.");
-                    view.standBy();
-                }
-                break;
-            case 5:
-                setFormatType(new OccupiedSlotFormat());
-                break;
-            case 6:
-                setFormatType(new AvailableSlotFormat());
-                break;
-            case 7:
-                setFormatType(new AllSlotFormat());
-                break;
-            case 8:
-                try{
-                    int floorNumber = view.getFloorNumberToChange();
-                    engine.changeFloor(floorNumber);
-                } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
-                    view.cleanConsole();
-                    view.printThrowMessage("Error: el piso no existe.");
-                    view.standBy();
-                }
-                break;
-            default:
-                break;
+            case 1 -> addVehicle();
+            case 2 -> removeVehicle();
+            case 3 -> searchVehicle();
+            case 4 -> showSlotData();
+            case 5 -> setFormatType(new OccupiedSlotFormat()); 
+            case 6 -> setFormatType(new AvailableSlotFormat());
+            case 7 -> setFormatType(new AllSlotFormat());
+            case 8 -> changeFloor();
+            default -> view.printThrowMessage("Comando inválido");
         }
         mainMenu();
     }
 
+    private void errorHandler(Exception e){
+        view.cleanConsole();
+        view.printThrowMessage("Error: " + e.getMessage());
+        view.standBy();    
+    }
+
+    private void addVehicle(){ 
+        try{
+            Vehicle vehicle = view.printCommandOne();
+            int slotNumber = view.getSlotNumber();
+            int cantOfHours = view.getCantOfHours();
+            engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);
+        } catch (IllegalStateException| IndexOutOfBoundsException e) {
+            errorHandler(e);
+        }
+    }
+
+    private void removeVehicle(){
+        try {
+            int slotNumber = view.getSlotNumber();
+            engine.removeVehicleInSlot(slotNumber);
+        } catch (IllegalStateException | IndexOutOfBoundsException e) {
+            errorHandler(e);
+        }    
+    }
+
+    private void searchVehicle(){
+        try {
+            String vehiclePlate = view.getVehiclePlate();
+            ArrayList<Integer> location = engine.searchVehicle(vehiclePlate);
+            int floorNumber = location.get(0);
+            int slotNumber = location.get(1);
+            view.cleanConsole();
+            view.printVehicleLocation(floorNumber, slotNumber);
+            view.standBy();
+        } catch (IllegalStateException e){
+            errorHandler(e);
+        }
+    }
+
+    private void showSlotData(){
+        try {
+            int slotNumber = view.getSlotNumber();
+            Slot data = engine.getSlot(slotNumber);
+            view.cleanConsole();
+            view.printSlotData(data);
+            view.standBy();
+        } catch (IllegalArgumentException | IndexOutOfBoundsException | IllegalStateException e) {
+           errorHandler(e);
+        }
+    }
+
+    private void changeFloor(){
+        try {
+            int floorNumber = view.getFloorNumberToChange();
+            engine.changeFloor(floorNumber);    
+        }
+        catch (IndexOutOfBoundsException e){
+            errorHandler(e);
+        }
+    }
+    
 }

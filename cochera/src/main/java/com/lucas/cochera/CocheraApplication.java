@@ -16,9 +16,7 @@ public class CocheraApplication {
 		View view = new View();
 
 		Controller controll =  new Controller(view, engine);
-		controll.startApp();
-		controll.mainMenu();
-
+		controll.run();
 	}
 
 }

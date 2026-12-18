@@ -56,7 +56,7 @@ Funcionamiento:
     [] Saber donde esta un auto segun x matricula.
 
     Cosas a cambiar:
-    [] Que al eliminar o ingresar un auto, primero te descarte por el numero de slot erroneo o por las horas erroneas, que no cree todo el auto primero.
+    [+] Que al eliminar o ingresar un auto, primero te descarte por el numero de slot erroneo o por las horas erroneas, que no cree todo el auto primero.
     [] A la hora de agregar un auto, que tire la opcion si el piso corriente esta todo lleno, cambiar de piso.
     [] A la hora de agregar o eliminar un vehiculo, que se listen del current donde queremos agregar los ocupados o disponibles
     correspondientemente. (ver de usar el codigo del formatOcuppied y el formatAvalible).

@@ -119,7 +119,7 @@ public class ParkingEngine {
     public Slot getSlot(int slotNumber) {
         if (slotNumber < 1 || slotNumber > currentFloor.getSlotCant()) throw new IllegalArgumentException("Slot fuera de rango: " + slotNumber);
         Slot out = currentFloor.getSlot(slotNumber - 1);
-        if(!out.getOcuppied()) throw new IllegalStateException("Error: No hay vehiculos en el slot");
+        if(!out.getOcuppied()) throw new IllegalStateException("No hay vehiculos en el slot");
         return out;
     }
    

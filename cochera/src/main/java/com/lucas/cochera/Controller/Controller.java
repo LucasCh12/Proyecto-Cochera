@@ -76,15 +76,24 @@ public class Controller {
         engine.setNormalUser();
     }
 
-    public void mainMenu(){
-        view.cleanConsole();
-        String slotsBlock = formatType.formatString(engine.getCurrentFloor());
-        int commandNumber = view.printMainMenu(
-            engine.getUserType(),
-            engine.getCurrentFloorNumber(),
-            slotsBlock
-        );
-        executeCommand(commandNumber);
+    public void run(){
+        startApp();
+        boolean run = true;
+        while(run){
+            view.cleanConsole();
+            String slotsBlock = formatType.formatString(engine.getCurrentFloor());
+            int commandNumber = view.printMainMenu(
+                engine.getUserType(),
+                engine.getCurrentFloorNumber(),
+                slotsBlock
+            );
+            if(commandNumber == 0){
+                run = false;
+            }
+            else{
+                executeCommand(commandNumber);    
+            }
+        }
     }
 
 
@@ -101,7 +110,6 @@ public class Controller {
             case 8 -> changeFloor();
             default -> view.printThrowMessage("Comando inválido");
         }
-        mainMenu();
     }
 
     private void errorHandler(Exception e){

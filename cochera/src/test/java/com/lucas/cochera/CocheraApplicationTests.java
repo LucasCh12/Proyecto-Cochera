@@ -12,7 +12,6 @@ import org.easymock.EasyMock;
 
 
 import com.lucas.cochera.Controller.Controller;
-import com.lucas.cochera.Model.Floor;
 import com.lucas.cochera.Model.Slot;
 import com.lucas.cochera.Model.Vehicle;
 import com.lucas.cochera.Model.VehicleType;
@@ -45,6 +44,9 @@ class CocheraApplicationTests {
         // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock)).andReturn(99);
+        view.printThrowMessage("Comando inválido");
+        EasyMock.expectLastCall();
+        
 
         // --- 2da vuelta: cortamos con excepción ---
         view.cleanConsole(); EasyMock.expectLastCall();
@@ -54,10 +56,9 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
 
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -99,6 +100,8 @@ class CocheraApplicationTests {
         // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
         view.cleanConsole(); EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 2, expectedSlotsBlock2)).andReturn(99);
+        view.printThrowMessage("Comando inválido");
+        EasyMock.expectLastCall();
 
         // --- 2da vuelta: cortamos con excepción ---
         view.cleanConsole(); EasyMock.expectLastCall();
@@ -108,10 +111,9 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
 
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -145,15 +147,10 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(8); 
         EasyMock.expect(view.getFloorNumberToChange()).andReturn(0);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el piso no existe.");
+        view.printThrowMessage("Error: Numero de piso incorrecto");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();   
-    
-
-        // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
-        view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(99);
 
         // --- 2da vuelta: cortamos con excepción ---
         view.cleanConsole(); EasyMock.expectLastCall();
@@ -163,10 +160,9 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
 
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -200,15 +196,10 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(8); 
         EasyMock.expect(view.getFloorNumberToChange()).andReturn(3);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el piso no existe.");
+        view.printThrowMessage("Error: Numero de piso incorrecto");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();   
-    
-
-        // --- 1ra vuelta: formatSlots devuelve el bloque, printMainMenu devuelve 99 ---
-        view.cleanConsole(); EasyMock.expectLastCall();
-        EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock1)).andReturn(99);
 
         // --- 2da vuelta: cortamos con excepción ---
         view.cleanConsole(); EasyMock.expectLastCall();
@@ -218,11 +209,10 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
 
         try {
-            controll.mainMenu();
-            fail("Debió lanzar excepción para cortar la recursión");
+            controll.run();
+            fail("Comando inválido");
         } catch (RuntimeException e) {
             // ok
         }
@@ -269,6 +259,8 @@ class CocheraApplicationTests {
         view.cleanConsole();
         EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(99);
+        view.printThrowMessage("Comando inválido");
+        EasyMock.expectLastCall();
         
         view.cleanConsole();
         EasyMock.expectLastCall();
@@ -278,10 +270,9 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
-            fail("Debió lanzar excepción para cortar la recursión");
+            controll.run();
+            fail("Comando inválido");
         } catch (RuntimeException e) {
             //nada
         }
@@ -339,9 +330,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -395,7 +385,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock2)).andReturn(4);
         EasyMock.expect(view.getSlotNumber()).andReturn(3);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot no existe.");
+        view.printThrowMessage("Error: Slot fuera de rango: 3");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();
@@ -407,9 +397,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -467,9 +456,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -526,6 +514,8 @@ class CocheraApplicationTests {
         view.cleanConsole();
         EasyMock.expectLastCall();
         EasyMock.expect(view.printMainMenu("NORMAL", 1, expectedSlotsBlock3)).andReturn(99);
+        view.printThrowMessage("Comando inválido");
+        EasyMock.expectLastCall();
         
         view.cleanConsole();
         EasyMock.expectLastCall();
@@ -535,9 +525,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar excepción para cortar la recursión");
         } catch (RuntimeException e) {
             //nada
@@ -598,9 +587,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -638,7 +626,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.getCantOfHours()).andReturn(3);
         view.cleanConsole(); EasyMock.expectLastCall();
         // el catch atrapa la excepción y muestra el mensaje
-        view.printThrowMessage("Error: el slot no existe");
+        view.printThrowMessage("Error: No existe este numero de Slot");
         EasyMock.expectLastCall();
 
         view.standBy();
@@ -652,9 +640,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -693,7 +680,7 @@ class CocheraApplicationTests {
 
         // el catch atrapa la excepción y muestra el mensaje
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot no existe");
+        view.printThrowMessage("Error: No existe este numero de Slot");
         EasyMock.expectLastCall();
         view.standBy(); EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
@@ -704,9 +691,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -745,7 +731,7 @@ class CocheraApplicationTests {
 
         // el catch atrapa la excepción y muestra el mensaje
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot no existe");
+        view.printThrowMessage("Error: No existe este numero de Slot");
         EasyMock.expectLastCall();
         view.standBy(); EasyMock.expectLastCall();
         // --- 3ra vuelta: el catch NO corta, así que vuelve al menú. Cortamos acá. ---
@@ -756,9 +742,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -809,9 +794,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -863,9 +847,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -923,9 +906,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -970,7 +952,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(-1);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot no existe");
+        view.printThrowMessage("Error: No existe este numero de Slot");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();
@@ -983,9 +965,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok
@@ -1030,7 +1011,7 @@ class CocheraApplicationTests {
         EasyMock.expect(view.printMainMenu("NORMAL", 1, slotsBlock2)).andReturn(2);
         EasyMock.expect(view.getSlotNumber()).andReturn(4);
         view.cleanConsole(); EasyMock.expectLastCall();
-        view.printThrowMessage("Error: el slot no existe");
+        view.printThrowMessage("Error: No existe este numero de Slot");
         EasyMock.expectLastCall();
         view.standBy();
         EasyMock.expectLastCall();
@@ -1042,9 +1023,8 @@ class CocheraApplicationTests {
         EasyMock.replay(view);
 
         Controller controll = new Controller(view, engine);
-        controll.startApp();
         try {
-            controll.mainMenu();
+            controll.run();
             fail("Debió lanzar RuntimeException para cortar la recursión");
         } catch (RuntimeException e) {
             // ok

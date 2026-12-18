@@ -61,6 +61,13 @@ Funcionamiento:
     [] A la hora de agregar o eliminar un vehiculo, que se listen del current donde queremos agregar los ocupados o disponibles
     correspondientemente. (ver de usar el codigo del formatOcuppied y el formatAvalible).
 
+
+    Para implementar el addVehicle y si el currentFloor esta lleno, es:
+    +si esta lleno:
+        1)_ Imprimir el piso que sigue, osea el currentFloor + 1 (obtenerlo antes).
+        2)_ Decir que el currentFloor estaba lleno y que elija donde guardar el nuevo vehiculo de los impresos.
+        3)_ Hacer el view.getSlot del currentFloor nuevo.
+
     
 
 

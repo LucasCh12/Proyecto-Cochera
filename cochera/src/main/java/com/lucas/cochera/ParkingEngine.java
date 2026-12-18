@@ -77,7 +77,7 @@ public class ParkingEngine {
         }
     }
 
-    private boolean isFloorNumberOK(int floorNumber){
+    public boolean isFloorNumberOK(int floorNumber){
         if(floorNumber > numberOfFloors || floorNumber < 1) return false;
         return true;
     }
@@ -97,6 +97,10 @@ public class ParkingEngine {
         if(passW.equals(adminPassw) && userT.equals(UserType.NORMAL)){
             userT = UserType.ADMIN;
         }
+    }
+
+    public Floor getFloor(int floorNumber){
+        return floors.get(floorNumber-1);
     }
 
     public ArrayList<Integer> searchVehicle(String vehiclePlate){
@@ -142,14 +146,38 @@ public class ParkingEngine {
 
     
     public void setVehicleInSlot(int slotNumber, Vehicle vehicle, int cantOfHours) {
-        int floorIndex = currentFloorNumber - 1;
-        int slotIndex  = slotNumber - 1;   // usuario ingresa 1-based
-        Floor floor = floors.get(floorIndex);
-        if(slotIndex < 0 || slotIndex > floor.getSlotCant()) throw new IndexOutOfBoundsException("No existe este numero de Slot");
-        if(cantOfHours <= 0) throw new IllegalStateException("Cantidad de horas incorrecta");
-        if (floor.checkIfSlotIsOcuppied(slotIndex)) {
+        if (cantOfHours <= 0)
+            throw new IllegalStateException("Cantidad de horas incorrecta");
+
+        Floor floor = floors.get(currentFloorNumber - 1); 
+        int slotIndex = slotNumber - 1;
+        if (slotIndex < 0 || slotIndex >= floor.getSlotCant())
+            throw new IndexOutOfBoundsException("No existe este numero de Slot");
+
+        if (isParkingFull())
+            throw new IllegalStateException("El parking esta lleno, no se puede agregar mas vehiculos");
+        if (floor.checkIfSlotIsOcuppied(slotIndex))
             throw new IllegalStateException("Slot ya ocupado");
-        }
+
+        floor.setVehiculeInSlot(slotIndex, vehicle, cantOfHours);
+    }
+
+    public void setVehicleInSlot(int slotNumber, Vehicle vehicle, int cantOfHours, int floorNumber) {
+        if (!isFloorNumberOK(floorNumber))
+            throw new IndexOutOfBoundsException("Numero de piso incorrecto");
+        if (cantOfHours <= 0)
+            throw new IllegalStateException("Cantidad de horas incorrecta");
+
+        Floor floor = floors.get(floorNumber - 1); 
+        int slotIndex = slotNumber - 1;
+        if (slotIndex < 0 || slotIndex >= floor.getSlotCant())
+            throw new IndexOutOfBoundsException("No existe este numero de Slot");
+
+        if (isParkingFull())
+            throw new IllegalStateException("El parking esta lleno, no se puede agregar mas vehiculos");
+        if (floor.checkIfSlotIsOcuppied(slotIndex))
+            throw new IllegalStateException("Slot ya ocupado");
+
         floor.setVehiculeInSlot(slotIndex, vehicle, cantOfHours);
     }
 
@@ -162,6 +190,32 @@ public class ParkingEngine {
           throw new IllegalStateException("Slot sin auto para borrar"); 
         }
         floor.removeVehiculeInSlot(slotIndex); 
+    }
+    
+    public boolean isParkingFull(){
+        for(Floor f: floors){
+            if(!f.getIsFull()){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean checkCurrentFloorFull(){
+        return currentFloor.getIsFull();
+    }
+
+    public String getFloorsWithSlotAvalible(){
+        if(isParkingFull()) throw new IllegalStateException("La cochera esta llena");
+        String out = "los pisos con slots disponibles son:";
+        for(Floor f: floors) {
+            if(f.getFloorNumber() + 1 != currentFloorNumber){
+                if(!f.getIsFull()){
+                    out += " " + (f.getFloorNumber() + 1) ;
+                }
+            }
+        }
+        return out;
     }
     
     @Override

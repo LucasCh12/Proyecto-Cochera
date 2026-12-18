@@ -108,6 +108,7 @@ public class Controller {
             case 6 -> setFormatType(new AvailableSlotFormat());
             case 7 -> setFormatType(new AllSlotFormat());
             case 8 -> changeFloor();
+            case 9 -> view.printThrowMessage(engine.getFloorsWithSlotAvalible());
             default -> view.printThrowMessage("Comando inválido");
         }
     }
@@ -120,10 +121,29 @@ public class Controller {
 
     private void addVehicle(){ 
         try{
-            Vehicle vehicle = view.printCommandOne();
-            int slotNumber = view.getSlotNumber();
-            int cantOfHours = view.getCantOfHours();
-            engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);
+            if(!engine.isParkingFull()){
+                if(engine.checkCurrentFloorFull()){
+                    view.printThrowMessage("El piso actual esta lleno, " + engine.getFloorsWithSlotAvalible() + "\n");
+                    int floorNumber = view.getFloorNumberToChange();
+                    String slotsBlock = formatType.formatString(engine.getFloor(floorNumber));
+                    view.printThrowMessage("\n");
+                    view.printFormatedSlots(slotsBlock);
+                    view.printThrowMessage("\n");
+                    Vehicle vehicle = view.printCommandOne();
+                    int slotNumber = view.getSlotNumber();
+                    int cantOfHours = view.getCantOfHours();
+                    engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours, floorNumber);
+                }
+                else{
+                    Vehicle vehicle = view.printCommandOne();
+                    int slotNumber = view.getSlotNumber();
+                    int cantOfHours = view.getCantOfHours();
+                    engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);    
+                }
+            }
+            else{
+                view.printThrowMessage("La cochera esta llena");
+            }
         } catch (IllegalStateException| IndexOutOfBoundsException e) {
             errorHandler(e);
         }

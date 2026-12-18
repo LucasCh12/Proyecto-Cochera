@@ -57,6 +57,9 @@ public class Floor {
         if(isSlotInRange(slotNumber)){
             Slot slotCurrent = slots.get(slotNumber);
             slotCurrent.removeVehicleInSlot();
+            if(checkIsFull()){
+                isFull = false;;
+            }
         }
     }
 

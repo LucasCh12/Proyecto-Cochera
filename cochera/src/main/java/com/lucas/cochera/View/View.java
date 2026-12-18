@@ -242,6 +242,11 @@ public class View {
         scanner.nextLine();
         return slotNumber;
     }
+    
+
+    public void printFormatedSlots(String slots){
+        System.out.println(slots);
+    }
 
     public void printVehicleInSlotData(String data){
         System.out.println(data);

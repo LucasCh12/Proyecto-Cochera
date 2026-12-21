@@ -119,26 +119,18 @@ public class Controller {
         view.standBy();    
     }
 
+    /**
+     * Al presentar el caso de si el piso entero esta lleno o no para agregar, los dos flujos son distintos y la repeticion
+     * de codigo en conseguir el vehiculo, slot, y horas es distinto por contexto semantico.
+     */
     private void addVehicle(){ 
         try{
             if(!engine.isParkingFull()){
                 if(engine.checkCurrentFloorFull()){
-                    view.printThrowMessage("El piso actual esta lleno, " + engine.getFloorsWithSlotAvalible() + "\n");
-                    int floorNumber = view.getFloorNumberToChange();
-                    String slotsBlock = formatType.formatString(engine.getFloor(floorNumber));
-                    view.printThrowMessage("\n");
-                    view.printFormatedSlots(slotsBlock);
-                    view.printThrowMessage("\n");
-                    Vehicle vehicle = view.printCommandOne();
-                    int slotNumber = view.getSlotNumber();
-                    int cantOfHours = view.getCantOfHours();
-                    engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours, floorNumber);
+                    addVehicleCaseFull();
                 }
                 else{
-                    Vehicle vehicle = view.printCommandOne();
-                    int slotNumber = view.getSlotNumber();
-                    int cantOfHours = view.getCantOfHours();
-                    engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);    
+                    addVehicleCaseNotFull();
                 }
             }
             else{
@@ -147,6 +139,31 @@ public class Controller {
         } catch (IllegalStateException| IndexOutOfBoundsException e) {
             errorHandler(e);
         }
+    }
+
+    private void addVehicleCaseFull(){
+        view.printThrowMessage("El piso actual esta lleno, " + engine.getFloorsWithSlotAvalible() + "\n");
+
+        int floorNumber = view.getFloorNumberToChange();
+        String slotsBlock = formatType.formatString(engine.getFloor(floorNumber));
+
+        view.printThrowMessage("\n");
+        view.printFormatedSlots(slotsBlock);
+        view.printThrowMessage("\n");
+
+        Vehicle vehicle = view.printCommandOne();
+        int slotNumber = view.getSlotNumber();
+        int cantOfHours = view.getCantOfHours();
+
+        engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours, floorNumber);
+    }
+
+    private void addVehicleCaseNotFull(){
+        Vehicle vehicle = view.printCommandOne();
+        int slotNumber = view.getSlotNumber();
+        int cantOfHours = view.getCantOfHours();
+
+        engine.setVehicleInSlot(slotNumber, vehicle, cantOfHours);    
     }
 
     private void removeVehicle(){
